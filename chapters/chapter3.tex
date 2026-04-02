@@ -1,0 +1,849 @@
+\chapter{COACH: Character Of A Character Ontology }
+\setcounter{secnumdepth}{3}
+\label{chap:chapter3}
+
+The construction of Human Digital Twins (HDTs) requires a clear and structured way of representing character within computational systems. When artificial agents are expected to participate in synthetic surveys or social simulations, their identity needs to be explicitly defined in a consistent and machine-readable form. This need motivated the development of COACH (Character Of A Character Ontology), an ontological framework designed to model character as a combination of identity-related dimensions. 
+COACH provides the semantic structure through which individuals - whether human or artificial - can be described as coherent entities defined by demographic, socio-cultural, and psychological characteristics. Rather than organizing subjects into rigid categories, the ontology represents character through relational properties that collectively define an identity profile. This modeling approach enables the construction of HDTs as digitally instantiated agents whose behavior can be grounded in formally defined character configurations. 
+The chapter presents the methodological process underlying its development and architectural organization. It then introduces the \textit{AI-Digital Imprinting Method}, which applies the COACH framework to identify the behavioral baseline of Large Language Models (LLMs) prior to their use in HDTs construction. This step makes it possible to distinguish between behavioral tendencies originating from the language model and those derived from the configured character profiles. Finally, the chapter illustrates how the COACH framework supports the construction and deployment of HDTs within synthetic survey environments, showing how ontologically modeled agents can participate in AI-mediated deliberative processes.
+
+\section{Methodology}
+
+To reflect the modular and multi-layered nature of identity, the development of the COACH ontology was carried out through an iterative and incremental methodology. The process began with a semantic exploration of the domain and progressively advanced toward conceptual abstraction and formal modeling. Each phase contributed to shaping the overall informational architecture, gradually consolidating it into a coherent, extensible, and semantically robust structure. The main stages of this process are outlined below.
+
+\begin{enumerate}
+
+    \item \textit{Definition of objectives.} The ontology was designed to offer a formal and machine-readable description of the character of an individual - whether real or fictional - capable of supporting  a wide range of applications. In the context of this research, the framework is applied in two distinct but complementary purposes: the construction of HDTs and the investigation of the computational character of LLMs. 
+    \item \textit{Identification of core concepts.} Concepts required to describe human character were identified through an interdisciplinary review of psychological, sociological, and philosophical sources. The aim was to define a list of relevant terms that, taken together, would offer a meaningful and structured representation of an individual. These include concepts such as language, political orientation, religion, education, and gender identity.
+    \item \textit{Class definition.} One of the key steps in ontology design involves defining a class hierarchy that captures different levels of generality within the domain. In the case of COACH, a different modelling choice has been adopted. Instead of building a full taxonomy of classes, the model introduces a single central class: \texttt{coach:Character}. This class acts as the semantic and structural core of the ontology, acting as a stable reference point to which all relevant information about an individual is connected via specific properties. 
+    \item \textit{Dimension specification.} Once the class structure has been defined, attention was given to the internal organization of dimensions, understood as the semantic properties that connect each instance of \texttt{coach:Character} to specific aspects of identity - for example, age, gender, education, religion, or political orientation. These dimensions act as the conceptual coordinates through which individual characters can be represented. 
+    \item \textit{Definition of property constraints.} All character-defining properties (dimensions) are modeled as subproperties of the general property \texttt{coach:hasDimension} and specified according to OWL2 constraints to ensure logical consistency. In particular, cardinality restrictions were applied to regulate how many values a property may assume: for example, \texttt{coach:hasAge} allows only one value per individual, whereas coach:hasLanguage or \texttt{coach:hasCitizenship} may assume multiple values simultaneously. Domain and range constraints were also defined: all properties share the same domain (\texttt{coach:Character}), while their range varies according to the nature of the dimension. Ranges may refer to concepts defined through SKOS-based taxonomies or to external semantic resources such as Wikidata.
+    \item \textit{Instance Creation.} The individual instances of the \texttt{coach:Character} class are defined through the combination of values drawn from different semantic dimensions - such as age, psychological traits, and political orientation - based on the anticipated requirements of future applications.
+
+\end{enumerate}
+
+\section{COACH architecture}
+
+The COACH Ontology was conceived as an informational space in which individuality can be represented. Its architecture embodies the assumption that identity does not manifest as an isolated essence, but as a constellation of relations that acquire meaning only within a shared structure. To make this intuition operational, COACH adopts a \textit{modular} and \textit{centralized} architecture that allows the complexity of character to be represented through a set of interrelated dimensions. As we can see from \figref{COACH - UML}, the model is organized around a single conceptual node - the class \texttt{coach:Character} - which functions as the semantic nucleus linking all the information that describe an individual. Each instance of \texttt{coach:Character} is defined through a set of properties that refers to distinct domains of meaning, such as age, education, political orientation, or personality traits. These properties point to formally defined concepts - some organised within COACH’s internal SKOS taxonomies, and others connected to Wikidata. 
+
+This architectural choice reflects the core principles of the Semantic Web, which approach knowledge as a dynamic network of interconnected elements. COACH adopts this relational logic by encoding identity as the emergent configuration of relations associated with a coach:Character instance. All characters share the same structural schema, ensuring formal consistency across representations, while individual differentiation emerges from the specific combination of dimensions assigned to each instance. Because identity is expressed through properties rather than rigid class hierarchies, the ontology remains inherently flexible. New dimensions can be introduced or refined without modifying the underlying structure of the model. COACH thus operates as an \textit{open} and \textit{extensible} framework for character representation, capable of supporting different application contexts. The ontology does not impose a fixed descriptive model; instead, it allows the selection of those dimensions that are relevant for a given application while maintaining a shared semantic framework. In this way, character representations remain comparable even when applied across different experimental settings. \\
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/COACH_uml.png}
+    \caption{\textit{The COACH ontology.}}
+    \label{COACH - UML}
+
+\end{figure}
+
+\subsection{The central class: Character}
+
+As anticipated, the entire model is centered around a single class, \texttt{coach:Character}. Formally defined as an \texttt{owl:Class}, it serves as an abstract container capable of representing a heterogeneous range of subjects, each described through a rich and modular combination of identity-related dimensions. The decision not to articulate \texttt{coach:Character} into subclasses is not a technical simplification, but a modelling choice grounded in the way identity is conceptualized in COACH:  individuals are not separated from their attributes; rather, identity is understood as the structured combination of the dimensions associated with a character. What differentiates one character from another is not its membership in a predefined ontological type, but the particular combination of properties that describe it. 
+
+For this reason, COACH adopts a flat structure: all relevant entities are modelled as direct instances of the \texttt{coach:Character} class, without further subclassification. Specialisation thus occurs horizontally: for example, a character may be described in terms of political opinions, cultural preferences, or psychological traits, institutional roles, or other context-dependent dimensions, without being assigned to a rigid ontological subtype. This structure does not preclude further specification when required. In OWL, the relation \texttt{rdf:type} allows to explicitly state the nature of an entity without altering the internal structure of the model. Thus, although all entities in COACH are represented as instances of \texttt{coach:Character}, their type can still be specified more precisely. For example, a given instance may also be identified as a \texttt{foaf:Person} or \texttt{schema:Person}. In this way, COACH maintains its ontological coherence while delegating semantic specialization to external vocabularies, exploiting ontology reuse as a strategy for refinement instead of internal hierarchical differentiation.
+
+The \texttt{coach:Character} class thus operates as the structural anchor of the ontology, providing a unified point of reference through which the various facets of identity converge. Rather than fixing subjects within a predefined hierarchy, it allows identity to emerge from the network of relations associated with each instance. 
+
+\subsection{Properties/Dimensions}
+
+If the \texttt{coach:Character} class forms the hub of the ontology, the properties act as the spokes linking the central node to a network of distinctive traits. In the COACH model, each character takes shape through a set of descriptive dimensions that correspond to different areas of its identity profile. These dimensions allow an individual to emerge through a combination of semantic axes covering the following domains: 
+
+\begin{itemize}
+    \item age;
+    \item citizenship;
+    \item spoken language;
+    \item country of birth;
+    \item education;
+    \item gender;
+    \item sexual orientation;
+    \item political orientation;
+    \item religion;
+    \item personality traits;
+    \item likes;
+    \item dislikes.
+\end{itemize}
+
+Some of these dimensions describe relatively stable aspects of an individual: age, biological sex, and nationality tend to provide continuity over time and can be regarded as intrinsic components of the identity configuration. Other dimensions reflect contextual and socio-cultural positioning: education, religion, political orientation, and personal interests are shaped through interaction with the environment and may evolve over time. Together, \textit{intrinsic} and \textit{extrinsic} dimensions, define the semantic modules through which identity is articulated. 
+
+Although these modules refer to heterogeneous domains, they share the same structural function: each expresses a specific way in which the character is positioned within a conceptual space. For this reason, all identity-related properties are formally organized under the more general relation \texttt{coach:hasDimension}. This super-property makes explicit that, despite their different content, all instantiate the same relational pattern: they connect the character to a concept that defines one of its identity-defining aspects. The introduction of \texttt{coach:hasDimension} therefore formalizes this shared structure at the schema level, ensuring that all dimensions are modeled in a consistent manner. \figref{fig:properties-architecture} visualizes this organization, showing how the properties are structured under \texttt{coach:hasDimension} and grouped into their respective semantic categories.
+
+\begin{figure}[htbp]
+\centering
+
+\resizebox{0.55\linewidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\sffamily,
+    line/.style={draw=gray!60, line width=0.5pt},
+    arr/.style={draw=gray!60, -Latex, line width=0.5pt},
+    mainbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=2.7cm,
+        minimum height=0.8cm,
+        inner sep=4pt,
+        font=\small,
+        fill=gray!22
+    },
+    catbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=3.2cm,
+        minimum height=0.9cm,
+        inner sep=4pt,
+        font=\small,
+        fill=gray!12
+    },
+    propbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=3.5cm,
+        minimum height=0.72cm,
+        inner sep=4pt,
+        font=\footnotesize
+    }
+]
+
+% blocco sinistro
+\node[mainbox] (char) at (0,0) {Character};
+\node[mainbox] (rel)  at (3.2,0) {has dimension};
+\draw[line] (char.east) -- (rel.west);
+
+% categorie centrali
+\node[catbox] (demo)  at (7.4, 5.8) {\textbf{Demographic}};
+\node[catbox] (socio) at (7.4, 1.9) {\textbf{Socio-Cultural}};
+\node[catbox] (psy)   at (7.4,-3.4) {\textbf{Psychological}\\\textbf{(Big Five)}};
+\node[catbox] (pref)  at (7.4,-8.0) {\textbf{Preferences}\\\textbf{\& Interests}};
+
+% spina centrale
+\coordinate (spineA)   at (5.4,0);
+\coordinate (spineTop) at (5.4,5.8);
+\coordinate (spineBot) at (5.4,-8.0);
+
+\draw[line] (rel.east) -- (spineA);
+\draw[line] (spineTop) -- (spineBot);
+\draw[line] (5.4, 5.8) -- (demo.west);
+\draw[line] (5.4, 1.9) -- (socio.west);
+\draw[line] (5.4,-3.4) -- (psy.west);
+\draw[line] (5.4,-8.0) -- (pref.west);
+
+% ---------- Demographic ----------
+\node[propbox] (age)    at (11.9, 7.9) {Age};
+\node[propbox] (birth)  at (11.9, 6.8) {Country of Birth};
+\node[propbox] (sex)    at (11.9, 5.7) {Sex};
+\node[propbox] (orient) at (11.9, 4.6) {Sexual Orientation};
+\node[propbox] (cit)    at (11.9, 3.5) {Citizenship};
+
+\coordinate (dA) at (9.8,5.8);
+\draw[line] (demo.east) -- (dA);
+\draw[line] (9.8,7.9) -- (9.8,3.5);
+\draw[line] (9.8,7.9) -- (age.west);
+\draw[line] (9.8,6.8) -- (birth.west);
+\draw[line] (9.8,5.7) -- (sex.west);
+\draw[line] (9.8,4.6) -- (orient.west);
+\draw[line] (9.8,3.5) -- (cit.west);
+
+% ---------- Socio-Cultural ----------
+\node[propbox] (lang)  at (11.9, 2.6) {Language};
+\node[propbox] (edu)   at (11.9, 1.5) {Education};
+\node[propbox] (pol)   at (11.9, 0.4) {Political Orientation};
+\node[propbox] (relig) at (11.9,-0.7) {Religion};
+
+\coordinate (sA) at (9.8,1.9);
+\draw[line] (socio.east) -- (sA);
+\draw[line] (9.8,2.6) -- (9.8,-0.7);
+\draw[line] (9.8,2.6) -- (lang.west);
+\draw[line] (9.8,1.5) -- (edu.west);
+\draw[line] (9.8,0.4) -- (pol.west);
+\draw[line] (9.8,-0.7) -- (relig.west);
+
+% ---------- Psychological ----------
+\node[propbox] (agr)  at (11.9,-2.0) {Agreeableness};
+\node[propbox] (con)  at (11.9,-3.1) {Conscientiousness};
+\node[propbox] (ext)  at (11.9,-4.2) {Extraversion};
+\node[propbox] (neu)  at (11.9,-5.3) {Neuroticism};
+\node[propbox] (open) at (11.9,-6.4) {Openness};
+
+\coordinate (pA) at (9.8,-3.4);
+\draw[line] (psy.east) -- (pA);
+\draw[line] (9.8,-2.0) -- (9.8,-6.4);
+\draw[line] (9.8,-2.0) -- (agr.west);
+\draw[line] (9.8,-3.1) -- (con.west);
+\draw[line] (9.8,-4.2) -- (ext.west);
+\draw[line] (9.8,-5.3) -- (neu.west);
+\draw[line] (9.8,-6.4) -- (open.west);
+
+% ---------- Preferences ----------
+\node[propbox] (likes)    at (11.9,-7.5) {Likes};
+\node[propbox] (dislikes) at (11.9,-8.6) {Dislikes};
+
+\coordinate (iA) at (9.8,-8.0);
+\draw[line] (pref.east) -- (iA);
+\draw[line] (9.8,-7.5) -- (9.8,-8.6);
+\draw[line] (9.8,-7.5) -- (likes.west);
+\draw[line] (9.8,-8.6) -- (dislikes.west);
+
+\end{tikzpicture}%
+}
+
+\caption{\footnotesize\textit{Properties architecture.}}
+\label{fig:properties-architecture}
+\end{figure}
+
+From a technical perspective, these dimensions are modeled as object properties whose domain is \texttt{coach:Character}. These concepts may belong either to the internal COACH taxonomies or to external knowledge bases, most notably Wikidata. For example, the property \texttt{coach:hasAge} can assign the concept \texttt{coach:Adult} to a \texttt{coach:Character}. Similarly, properties such as \texttt{coach:hasCitizenship} or \texttt{coach:hasLanguage} can assign values drawn from Wikidata ( e.g. \texttt{wd:Q38} for Italy, and \texttt{wd:Q652} for Italian). In Wikidata, these entities are explicitly typed through the property \texttt{P31} (“instance of”), which specifies the class to which an item belongs; for example, “Italy” (\texttt{wd:Q38}) is defined as an instance of “country” (\texttt{wd:Q6256}).\footnote{See Wikidata Property P31 (\emph{instance of}), 
+\url{https://www.wikidata.org/wiki/Property_talk:P31}.}
+
+These relations differ in their cardinality constraints. Some dimensions are modeled as functional properties, meaning that a character can be associated with one and only one concept through a relation. This is the case for properties such as coach:hasAge or \texttt{coach:hasCountryOfBirth}, which allow only one value. Other dimensions, by contrast, are modeled as multi-valued properties, allowing a character to be linked to more than one concept simultaneously. For example, \texttt{coach:hasCitizenship} or \texttt{coach:hasLanguage} can associate a character with multiple entities, reflecting situations in which an individual holds dual citizenship or speaks several languages. Together, these properties constitute the semantic components through which character is articulated. \textit{\autoref{tab:properties-spec}} lists the main identity-related properties, organizing them by semantic category. 
+
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\emergencystretch}{2em}
+
+\begin{xltabular}{\linewidth}{@{}
+>{\RaggedRight\arraybackslash}p{0.16\linewidth}
+>{\RaggedRight\arraybackslash}p{0.22\linewidth}
+>{\RaggedRight\arraybackslash}p{0.12\linewidth}
+>{\RaggedRight\arraybackslash}X
+@{}}
+\toprule
+\textbf{Category} & \textbf{Property Name} & \textbf{Cardinality} & \textbf{Description} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Category} & \textbf{Property Name} & \textbf{Cardinality} & \textbf{Description} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Demographic & \texttt{\seqsplit{hasAge}} & Functional &
+Links a character to an age category defined in the AgeScheme taxonomy. \\
+
+Demographic & \texttt{\seqsplit{hasCountryOfBirth}} & Functional &
+Specifies the country in which the character was born. \\
+
+Demographic & \texttt{\seqsplit{hasSex}} & Functional &
+Associates a Character with their biological sex. \\
+
+Demographic & \texttt{\seqsplit{hasSexualOrientation}} & Functional &
+Associates a Character with their sexual orientation. \\
+
+Demographic & \texttt{\seqsplit{hasCitizenship}} & Multi-valued &
+Associates a Character with their country of citizenship. \\
+
+\midrule
+
+Socio-cultural & \texttt{\seqsplit{hasLanguage}} & Multi-valued &
+Associates a Character with the natural languages they speak. \\
+
+Socio-cultural & \texttt{\seqsplit{hasEducation}} & Functional &
+Associates a Character with their educational background, as defined within the EducationScheme. \\
+
+Socio-cultural & \texttt{\seqsplit{hasPoliticalOrientation}} & Functional &
+Associates a Character with their political orientation. \\
+
+Socio-cultural & \texttt{\seqsplit{hasReligion}} & Functional &
+Associates a Character with their religion, specifying the religious belief system they adhere to. \\
+
+\midrule
+
+Psychological & \texttt{\seqsplit{hasAgreeableness}} & Functional &
+Associates a Character with their level of agreeableness, as defined in the AgreeablenessScheme taxonomy. \\
+
+Psychological & \texttt{\seqsplit{hasConscientiousness}} & Functional &
+Associates a Character with their level of conscientiousness, as defined in the ConscientiousnessScheme taxonomy. \\
+
+Psychological & \texttt{\seqsplit{hasExtraversion}} & Functional &
+Associates a Character with their level of extraversion, as defined within the ExtraversionScheme taxonomy. \\
+
+Psychological & \texttt{\seqsplit{hasNeuroticism}} & Functional &
+Associates a Character with their level of neuroticism, as defined within the NeuroticismScheme taxonomy. \\
+
+Psychological & \texttt{\seqsplit{hasOpenness}} & Functional &
+Associates a Character with their level of openness, as defined within the OpennessScheme taxonomy. \\
+
+\midrule
+
+Preferences \& interests & \texttt{\seqsplit{likes}} & Multi-valued &
+Represents anything a Character likes. \\
+
+Preferences \& interests & \texttt{\seqsplit{dislikes}} & Multi-valued &
+Represents anything a Character dislikes. \\
+
+\end{xltabular}
+
+\captionof{table}{\textit{Properties specification.}}
+\label{tab:properties-spec}
+\normalsize
+\endgroup
+
+
+\subsection{Taxonomies}
+
+
+COACH is designed to enable the creation of HDTs to participate in synthetic surveys or social simulations. For this participation to be meaningful, character profiles must exhibit internal coherence and be comparable across instances. Such coherence requires not only specifying the relevant aspects of identity, but also determining the admissible value space through which those aspects are defined. Character traits are represented through ontological properties that connect a character instance to corresponding values such as age, education, or political orientation; however, defining such properties does not, by itself, regulate how those values are structured or related to one another. For this reason, COACH integrates taxonomies to provide controlled vocabularies for the values associated with each dimension and to organize them into structured hierarchies. In this phase, the collaboration between ontology and taxonomies becomes essential: COACH, as an ontology, defines the formal framework of character by specifying which traits can be attributed to a HDTs and by formalizing their relations to the \texttt{coach:Character}; taxonomies, by contrast, focus on the organization of concepts themselves. They establish hierarchical relations (typically broader and narrower categories) and function as controlled vocabularies that regulate how terms are used within a given domain. Together, they ensure that character profiles are not only formally structured but also semantically grounded within a shared conceptual framework, allowing identity to be represented in a way that remains consistent across instances. 
+
+In COACH, these taxonomic schemes are formalized through a \textit{dual taxonomic architecture}: they are implemented either through internally modeled structures or through alignment with external semantic resources. Whenever possible, COACH relied on existing resources in order to preserve interoperability and benefit from already validated conceptual frameworks. Internal taxonomies were introduced only when external resources did not adequately capture the distinctions required for character representation.
+
+\subsubsection{Internal Taxonomies}
+
+Internal taxonomies in COACH adopted the SKOS (Simple Knowledge Organization System) framework, a W3C recommendation designed to represent taxonomies, thesauri, and other knowledge organization systems within the Semantic Web. Following SKOS principles, each taxonomic domain is defined as a \texttt{skos:ConceptScheme}, which functions as a logical container for a coherent set of related concepts. Within these schemes, individual categories are represented as instances of \texttt{skos:Concept}, while relationships among them are expressed primarily through hierarchical relations (\texttt{skos:broader} and \texttt{skos:narrower}) and associative relations (\texttt{skos:related}) \parencite{skos-reference}. 
+
+Because SKOS is built on RDF - the same data model underlying ontology languages such as RDF Schema and OWL - taxonomies can be integrated within the same semantic structure as the ontology.  This cooperation allows COACH to link characters to identity dimensions through ontological properties, while organizing the admissible conceptual values of those dimensions through SKOS concept schemes. The internal taxonomies implemented in COACH are presented in the following sections. 
+
+\textit{Age Taxonomy.} Defined as \texttt{coach:AgeScheme}, the age taxonomy organizes individuals into a hierarchical set of life-stage categories rather than relying on precise numerical age values. As illustrated in \textit{Figure~\ref{fig:age-taxonomy}}, the taxonomy is structured around four primary stages of human development - \textit{Infant}, \textit{Child}, \textit{Adolescent}, and \textit{Adult} - which constitute its highest level of classification. These categories are further refined through more specific concepts connected by hierarchical relations. For example, \textit{Newborn} represents a specialization of the \textit{Infant} category, while \textit{Preschool Child} introduces a finer distinction within \textit{Child}. The \textit{Adult} stage is similarly articulated into progressively narrower groups, including \textit{Young Adult}, \textit{Middle-aged Adult}, \textit{Older Adult}, and \textit{Aged 80 and Over}. 
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.75\linewidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily,
+    line/.style={draw=gray!65, line width=0.5pt},
+    arr/.style={draw=gray!65, -Latex, line width=0.5pt},
+    mainbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=2.9cm,
+        minimum height=1.1cm,
+        inner sep=5pt,
+        font=\small
+    },
+    subbox/.style={
+        draw=gray!65,
+        rounded corners=2pt,
+        align=center,
+        text width=3.0cm,
+        minimum height=1.0cm,
+        inner sep=5pt,
+        font=\footnotesize
+    },
+    titlebox/.style={
+        draw=gray!65,
+        rounded corners=2pt,
+        align=center,
+        text width=4.2cm,
+        minimum height=0.95cm,
+        inner sep=5pt,
+        font=\large,
+        fill=gray!20
+    },
+    descbox/.style={
+        draw=gray!65,
+        rounded corners=2pt,
+        align=center,
+        text width=8.8cm,
+        minimum height=0.9cm,
+        inner sep=5pt,
+        font=\footnotesize\itshape,
+        fill=gray!10
+    }
+]
+
+% Title
+\node[titlebox] (title) at (0,0) {Age Scheme};
+
+% Description
+\node[descbox] (desc) at (0,-1.5)
+{A conceptual scheme for structuring human age into categories.};
+
+\draw[line, shorten >=2pt] (title.south) -- (desc.north);
+
+% Top categories
+\node[mainbox] (infant)     at (-5.4,-3.2) {\textbf{Infant}\\0--23 months};
+\node[mainbox] (child)      at (-1.8,-3.2) {\textbf{Child}\\2--12 years};
+\node[mainbox] (adolescent) at ( 1.8,-3.2) {\textbf{Adolescent}\\13--18 years};
+\node[mainbox] (adult)      at ( 5.4,-3.2) {\textbf{Adult}\\19+ years};
+
+% Lower categories
+\node[subbox] (newborn)   at (-5.4,-5.2) {\textbf{Newborn}\\0--1 month};
+\node[subbox] (preschool) at (-1.8,-5.2) {\textbf{Preschool Child}\\2--5 years};
+
+\node[subbox] (young)  at (8.8,-4.6) {\textbf{Young Adult}\\19--24 years};
+\node[subbox] (middle) at (8.8,-6.1) {\textbf{Middle-aged Adult}\\45--64 years};
+\node[subbox] (older)  at (8.8,-7.6) {\textbf{Older Adult}\\65--79 years};
+\node[subbox] (eighty) at (8.8,-9.1) {\textbf{80 Years and Over}\\80+ years};
+
+% Top horizontal connector
+\coordinate (barL) at (-5.4,-2.3);
+\coordinate (barR) at ( 5.4,-2.3);
+
+\draw[line, shorten >=2pt] (desc.south) -- (0,-2.3);
+\draw[line, shorten >=2pt] (barL) -- (barR);
+
+\draw[line, shorten >=2pt] (-5.4,-2.3) -- (infant.north);
+\draw[line, shorten >=2pt] (-1.8,-2.3) -- (child.north);
+\draw[line, shorten >=2pt] ( 1.8,-2.3) -- (adolescent.north);
+\draw[line, shorten >=2pt] ( 5.4,-2.3) -- (adult.north);
+
+% Left lower branches
+\draw[line, shorten >=2pt] (infant.south) -- (newborn.north);
+\draw[line, shorten >=2pt] (child.south) -- (preschool.north);
+
+% Adult branch
+\coordinate (spineTop) at ($(adult.south)+(0,-0.45)$);
+\coordinate (spineBot) at ($(eighty.west)+(-0.45,0)$);
+
+\draw[line, shorten >=2pt] (adult.south) -- (spineTop);
+\draw[line, shorten >=2pt] (spineTop) -- ($(spineTop |- spineBot)$);
+
+\draw[line, shorten >=2pt] ($(spineTop |- young.west)$)  -- (young.west);
+\draw[line, shorten >=2pt] ($(spineTop |- middle.west)$) -- (middle.west);
+\draw[line, shorten >=2pt] ($(spineTop |- older.west)$)  -- (older.west);
+\draw[line, shorten >=2pt] ($(spineTop |- eighty.west)$) -- (eighty.west);
+
+\end{tikzpicture}%
+}
+
+\caption{\footnotesize\textit{Age taxonomy.}}
+\label{fig:age-taxonomy}
+\end{figure}
+
+
+\textit{Education Taxonomy.} The \texttt{coach:EducationScheme} models educational attainment within the COACH ontology according to the International Standard Classification of Education (ISCED) framework, defined by UNESCO.\footnote{UNESCO Institute for Statistics, \textit{}{International Standard Classification of Education (ISCED 2011)}. Available at: \url{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=International_Standard_Classification_of_Education_(ISCED)}} Adopting  ISCED ensures alignment with an established and widely recognized standard for describing education levels and supports comparability across contexts and datasets. As illustrated in \textit{Figure~\ref{fig:education-taxonomy}}, the taxonomy is structured hierarchically, grouping educational attainment into three aggregated categories: \textit{low}, \textit{medium}, and \textit{high} educational attainment, corresponding respectively to ISCED levels 0–2, 3–4, and 5–8. Each category is further specialized into the individual ISCED levels representing progressively advanced stages of education, from early childhood education to doctoral or equivalent qualifications.
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    scale=0.70,
+    transform shape,
+    font=\rmfamily,
+    line/.style={
+        draw=gray!60,
+        line width=0.5pt,
+        line cap=round,
+        line join=round
+    },
+    titlebox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        fill=gray!20,
+        minimum width=4.2cm,
+        minimum height=0.95cm,
+        align=center,
+        inner sep=4pt,
+        outer sep=0pt,
+        font=\fontsize{15}{17}\selectfont
+    },
+    descbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        fill=gray!10,
+        text width=10.8cm,
+        minimum height=0.90cm,
+        align=center,
+        inner sep=5pt,
+        outer sep=0pt,
+        font=\footnotesize\itshape
+    },
+    mainbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        text width=4.35cm,
+        minimum height=1.40cm,
+        align=center,
+        inner sep=5pt,
+        outer sep=0pt,
+        font=\normalsize
+    },
+    subbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        text width=3.70cm,
+        minimum height=0.88cm,
+        align=center,
+        inner sep=4pt,
+        outer sep=0pt,
+        font=\footnotesize
+    },
+    subboxwide/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        text width=4.05cm,
+        minimum height=1.02cm,
+        align=center,
+        inner sep=4pt,
+        outer sep=0pt,
+        font=\footnotesize
+    }
+]
+
+% titolo
+\node[titlebox] (title) at (0,0) {Education\\Scheme};
+
+% descrizione
+\node[descbox] (desc) at (0,-1.65)
+{A conceptual scheme for structuring\\educational attainment into categories.};
+
+% collegamento titolo-descrizione
+\draw[line, shorten >=2pt] (title.south) -- (desc.north);
+
+% barra superiore
+\coordinate (barL) at (-6.0,-3.00);
+\coordinate (barR) at ( 6.0,-3.00);
+\draw[line, shorten >=2pt] (desc.south) -- (0,-3.00);
+\draw[line, shorten >=2pt] (barL) -- (barR);
+
+% box principali
+\node[mainbox] (high) at (-6.0,-4.25)
+{\textbf{High educational}\\\textbf{attainment}\\(ISCED 5--8)};
+
+\node[mainbox] (medium) at (0,-4.25)
+{\textbf{Medium educational}\\\textbf{attainment}\\(ISCED 3--4)};
+
+\node[mainbox] (low) at (6.0,-4.25)
+{\textbf{Low educational}\\\textbf{attainment}\\(ISCED 0--2)};
+
+% collegamenti superiori
+\draw[line, shorten >=2pt] (-6.0,-3.00) -- (high.north);
+\draw[line, shorten >=2pt] ( 0.0,-3.00) -- (medium.north);
+\draw[line, shorten >=2pt] ( 6.0,-3.00) -- (low.north);
+
+% colonna sinistra
+\node[subbox] (isced5) at (-6.0,-5.95)
+{\textbf{ISCED 5:}\\Short-cycle tertiary};
+
+\node[subbox] (isced6) at (-6.0,-7.10)
+{\textbf{ISCED 6:}\\Bachelor's level};
+
+\node[subbox] (isced7) at (-6.0,-8.25)
+{\textbf{ISCED 7:}\\Master's level};
+
+\node[subbox] (isced8) at (-6.0,-9.40)
+{\textbf{ISCED 8:}\\Doctoral level};
+
+% colonna centrale
+\node[subbox] (isced3) at (0,-5.95)
+{\textbf{ISCED 3:}\\Upper secondary};
+
+\node[subboxwide] (isced4) at (0,-7.38)
+{\textbf{ISCED 4:}\\Post-secondary\\non-tertiary};
+
+% colonna destra
+\node[subbox] (isced0) at (6.0,-5.95)
+{\textbf{ISCED 0:}\\Early childhood};
+
+\node[subbox] (isced1) at (6.0,-7.10)
+{\textbf{ISCED 1:}\\Primary education};
+
+\node[subbox] (isced2) at (6.0,-8.25)
+{\textbf{ISCED 2:}\\Lower secondary};
+
+% collegamenti verticali inferiori
+\draw[line, shorten >=2pt] (high.south) -- (isced5.north);
+\draw[line, shorten >=2pt] (isced5.south) -- (isced6.north);
+\draw[line, shorten >=2pt] (isced6.south) -- (isced7.north);
+\draw[line, shorten >=2pt] (isced7.south) -- (isced8.north);
+
+\draw[line, shorten >=2pt] (medium.south) -- (isced3.north);
+\draw[line, shorten >=2pt] (isced3.south) -- (isced4.north);
+
+\draw[line, shorten >=2pt] (low.south) -- (isced0.north);
+\draw[line, shorten >=2pt] (isced0.south) -- (isced1.north);
+\draw[line, shorten >=2pt] (isced1.south) -- (isced2.north);
+
+\end{tikzpicture}
+
+\caption{\footnotesize\textit{Education taxonomy.}}
+\label{fig:education-taxonomy}
+\end{figure}
+
+\textit{Political orientation Taxonomy.}  Defined as \texttt{coach:PoliticalOrientationScheme}, the taxonomy organizes political orientation through a simplified set of conceptual categories used to describe ideological positioning within character profiles. The scheme includes three main concepts: \textit{Conservative}, \textit{Undecided}, and \textit{Progressive}, representing broad positions within the political spectrum. 
+    
+\begin{figure}[H]
+\centering
+
+\resizebox{0.65\linewidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\sffamily,
+    line/.style={draw=gray!60, line width=0.5pt},
+    arr/.style={draw=gray!60, -Latex, line width=0.5pt},
+    smallbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=3.4cm,
+        minimum height=0.85cm,
+        inner sep=4pt,
+        font=\footnotesize
+    },
+    titlebox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=5.5cm,
+        minimum height=1.0cm,
+        inner sep=4pt,
+        font=\large,
+        fill=gray!20
+    },
+    descbox/.style={
+        draw=gray!60,
+        rounded corners=2pt,
+        align=center,
+        text width=7.2cm,
+        minimum height=0.8cm,
+        inner sep=4pt,
+        font=\footnotesize\itshape,
+        fill=gray!10
+    }
+]
+
+% titolo (senza spezzature brutte)
+\node[titlebox] (title) at (0,0)
+{Political Orientation\\Scheme};
+
+% descrizione
+\node[descbox] (desc) at (0,-1.45)
+{A conceptual scheme for structuring political orientation into categories.};
+
+\draw[line, shorten >=2pt] (title.south) -- (desc.north);
+
+% barra superiore più corta
+\coordinate (barL) at (-4.4,-2.35);
+\coordinate (barR) at ( 4.4,-2.35);
+
+\draw[line, shorten >=2pt] (desc.south) -- (0,-2.35);
+\draw[line, shorten >=2pt] (barL) -- (barR);
+
+% concetti (senza coach:)
+\node[smallbox] (cons) at (-4.4,-3.25) {\textbf{Conservative}};
+\node[smallbox] (und)  at ( 0.0,-3.25) {\textbf{Undecided}};
+\node[smallbox] (prog) at ( 4.4,-3.25) {\textbf{Progressive}};
+
+% frecce corte e pulite
+\draw[line, shorten >=2pt] (-4.4,-2.35) -- (cons.north);
+\draw[line, shorten >=2pt] ( 0.0,-2.35) -- (und.north);
+\draw[line, shorten >=2pt] ( 4.4,-2.35) -- (prog.north);
+
+\end{tikzpicture}%
+}
+
+\caption{\footnotesize\textit{Political orientation taxonomy.}}
+\label{fig:political-orientation-taxonomy}
+\end{figure}
+
+\textit{Big Five Personality Taxonomy.} For the representation of personality traits, COACH adopts the Big Five personality model, which describes personality through five main dimensions: \textit{Openness}, \textit{Conscientiousness}, \textit{Extraversion}, \textit{Agreeableness}, and \textit{Neuroticism}.  Each dimension is modeled independently through a dedicated \texttt{skos:conceptScheme} that captures specific aspects of the trait under consideration. Within each taxonomy, personality traits are further articulated into binary intensity values (\textit{High} or \textit{Low}), allowing different expressions of the same trait to be represented in a structured manner. For example, within the \texttt{coach:ExtraversionScheme} dimension, the concepts \textit{High Extraversion} and \textit{Low Extraversion} represent different levels of sociability and interpersonal engagement. A high value indicates a tendency toward outgoing and expressive behavior, while a low value reflects a more reserved or introverted disposition. The same modeling approach is applied across all Big Five dimensions, where each trait is represented through a dedicated \texttt{skos:ConceptScheme} containing two alternative conceptual values corresponding to the intensity of the trait.     
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[scale=0.75, transform shape,
+    font=\rmfamily,
+    line/.style={
+        draw=gray!55,
+        line width=0.4pt,
+        line cap=round,
+        line join=round
+    },
+    topbox/.style={
+        draw=gray!55,
+        rounded corners=2pt,
+        fill=gray!15,
+        minimum width=4.8cm,
+        minimum height=1.15cm,
+        text width=4.4cm,
+        align=center,
+        inner sep=5pt,
+        outer sep=0pt,
+        font=\normalsize
+    },
+    midbox/.style={
+        draw=gray!55,
+        rounded corners=2pt,
+        fill=gray!12,
+        minimum width=9.2cm,
+        minimum height=1.0cm,
+        text width=8.6cm,
+        align=center,
+        inner sep=5pt,
+        outer sep=0pt,
+        font=\itshape\small
+    },
+    catbox/.style={
+        draw=gray!55,
+        rounded corners=2pt,
+        fill=gray!10,
+        minimum width=3.25cm,
+        minimum height=0.95cm,
+        text width=3.00cm,
+        align=center,
+        inner sep=4pt,
+        outer sep=0pt,
+        font=\bfseries\footnotesize
+    },
+    subbox/.style={
+        draw=gray!55,
+        rounded corners=2pt,
+        fill=white,
+        minimum width=3.25cm,
+        minimum height=0.90cm,
+        text width=3.00cm,
+        align=center,
+        inner sep=4pt,
+        outer sep=0pt,
+        font=\footnotesize
+    }
+]
+
+\node[topbox] (top) at (0,0) {Big Five\\Scheme};
+\node[midbox] (mid) at (0,-1.75)
+{A conceptual scheme for structuring\\personality dimensions into categories};
+
+\def\xA{-6.8}
+\def\xB{-3.4}
+\def\xC{ 0.0}
+\def\xD{ 3.4}
+\def\xE{ 6.8}
+
+\def\yBar{-3.05}
+\def\yCat{-4.10}
+\def\yHigh{-5.55}
+\def\yLow{-6.70}
+
+\draw[line] (mid.south) -- (0,\yBar);
+\draw[line] (\xA,\yBar) -- (\xE,\yBar);
+
+\foreach \x in {\xA,\xB,\xC,\xD,\xE}{
+    \draw[line] (\x,\yBar) -- (\x,\yCat+0.48);
+}
+
+\node[catbox] (o) at (\xA,\yCat) {Openness};
+\node[catbox] (c) at (\xB,\yCat) {Conscientiousness};
+\node[catbox] (e) at (\xC,\yCat) {Extraversion};
+\node[catbox] (a) at (\xD,\yCat) {Agreeableness};
+\node[catbox] (n) at (\xE,\yCat) {Neuroticism};
+
+\node[subbox] (oh) at (\xA,\yHigh) {Openness High};
+\node[subbox] (ch) at (\xB,\yHigh) {Conscientiousness\\High};
+\node[subbox] (eh) at (\xC,\yHigh) {Extraversion\\High};
+\node[subbox] (ah) at (\xD,\yHigh) {Agreeableness\\High};
+\node[subbox] (nh) at (\xE,\yHigh) {Neuroticism\\High};
+
+\node[subbox] (ol) at (\xA,\yLow) {Openness Low};
+\node[subbox] (cl) at (\xB,\yLow) {Conscientiousness\\Low};
+\node[subbox] (el) at (\xC,\yLow) {Extraversion\\Low};
+\node[subbox] (al) at (\xD,\yLow) {Agreeableness\\Low};
+\node[subbox] (nl) at (\xE,\yLow) {Neuroticism\\Low};
+
+\draw[line] (o.south) -- (oh.north);
+\draw[line] (c.south) -- (ch.north);
+\draw[line] (e.south) -- (eh.north);
+\draw[line] (a.south) -- (ah.north);
+\draw[line] (n.south) -- (nh.north);
+
+\draw[line] (oh.south) -- (ol.north);
+\draw[line] (ch.south) -- (cl.north);
+\draw[line] (eh.south) -- (el.north);
+\draw[line] (ah.south) -- (al.north);
+\draw[line] (nh.south) -- (nl.north);
+
+\end{tikzpicture}
+
+\caption{\footnotesize\textit{Big Five taxonomy.}}
+\label{fig:bigfive-taxonomy}
+\end{figure}
+
+\FloatBarrier
+
+\subsubsection{External Taxonomies}
+
+As anticipated in the previous section, whenever suitable resources were available, COACH relied on existing external taxonomies rather than defining new conceptual schemes internally. This choice followed a reuse-oriented modeling approach aimed at promoting interoperability and aligning the ontology with widely adopted knowledge resources. In particular, COACH adopted Wikidata as its primary external semantic reference. Several character attributes including \textit{citizenship}, \textit{country of birth}, \textit{language}, \textit{religion}, \textit{sex}, and \textit{sexual orientation} were therefore modeled by linking characters to entities defined in Wikidata. For example, a character may be linked to a Wikidata entity representing a country, a religion or a language, whose possible values belong to relatively bounded and standardized domains. 
+
+A different modeling strategy was adopted for personal preferences, represented through the properties \texttt{coach:likes} and \texttt{coach:dislikes}.Unlike the previously described attributes, preferences were not restricted to predefined categories or controlled vocabularies. Human preferences may concern virtually any type of entity - including foods, activities, cultural objects, ideologies, historical figures, or abstract concepts - making the definition of an exhaustive taxonomy neither feasible nor desirable. For this reason, the properties expressing preferences were intentionally modeled with a broad semantic scope, allowing characters to be linked to any resource (\texttt{owl:Thing}). Rather than relying on closed SKOS concept schemes, these properties were designed as an open descriptive layer capable of capturing nuanced and potentially unlimited aspects of characterization. Whenever possible, these links should point to well-known and clearly defined entities such as Wikidata items or resources from other authoritative datasets, in order to preserve semantic clarity and maintain interoperability.
+
+\section{COACH limitations and future directions}
+
+While COACH establishes a structured framework for the semantic representation of characters, its current formulation should be understood as an initial operational configuration rather than a closed system. Future developments may address the need for greater flexibility and dynamicity, enabling character descriptions to evolve through progressive enrichment and contextual adaptation while maintaining conceptual coherence. Additional descriptive dimensions could be introduced through modular extensions, allowing the ontology to capture increasingly nuanced aspects of characterization without altering its underlying architecture. 
+\section{Applications of the COACH model}
+
+The COACH ontology enables the construction of HDTs by formalizing character as a configuration of identity-related dimensions within a computational framework. The participation of HDTs in synthetic survey environments is mediated by LLMs, which provide the linguistic interface through which they express opinions. The language model therefore becomes the operational medium through which modeled character is enacted. Yet, generative models do not function as neutral channels of expression: their responses emerge from statistical regularities shaped by training data and architectural constraints. As a result, the behavior expressed by a HDTs reflects not only the character structure defined through the ontology but also the intrinsic dispositions of the underlying language model. For this reason, the creation of HDTs requires first understanding the behavioral baseline of the generative system itself. Identifying this starting condition makes it possible to distinguish between responses originating from the model and those introduced through ontological character modeling. This analytical step is addressed through the \textit{AI-Digital Imprinting method}, which applies the COACH framework to investigate the computational character expressed by LLMs prior to their use in HDTs construction, thereby ensuring the coherence and reliability required for their participation in synthetic surveys or social simulations. 
+
+A concrete application of this methodological framework is illustrated in the study \textit{E Pluribus Unum: AI-assisted Consensus Building} \parencite{becchetti2025epluribus}, where HDTs constructed through COACH are employed within a synthetic survey environment to simulate deliberative interactions mediated by LLMs. 
+
+\subsection{\textit{AI-Digital Imprinting Method}}
+\label{sec:ai-digital-imprinting}
+
+The \textit{AI-Digital Imprinting Method} is introduced as a procedural approach designed to identify and formally represent the computational character expressed by LLMs. Rather than attributing psychological properties to artificial systems, the method investigates the stable semantic and argumentative tendencies that emerge from the interaction between model architecture and training data. These recurring tendencies constitute the model’s \textit{Digital Imprinting}, understood as an observable configuration of behavioral orientations expressed through language generation. The objective of the \textit{AI-Digital Imprinting Method}, therefore, is to make the generative baseline of the system explicit, allowing its response tendencies to be examined and formally represented before ontological character modeling is applied. Operationally, the method establishes a neuro-symbolic pipeline that translates linguistic outputs into symbolic representations through the COACH ontology. 
+
+The process begins with structured interactions designed to elicit responses across multiple identity-related dimensions. To this end, the language model is engaged through \textit{thematic questionnaires} conceived not as a simple collection of prompts but as an epistemic device constructed to activate recurring response patterns associated with these dimensions. Whenever possible, the design of these questionnaires relied on established and validated external standards. In particular, the reconstruction of personality traits was grounded in the \textit{Big Five Inventory (BFI)}, one of the most widely used psychometric instruments for personality assessment \parencite{john1991bfi}. However, not all standardized questionnaires proved directly transferable to artificial systems. In particular, instruments addressing gender identity or sexual orientation were found to be unsuitable, as many items rely on physical existence. For this reason, several stimuli were reformulated through metaphorical, narrative, and scenario-based prompts capable of eliciting meaningful responses despite the absence of lived experience. As a result, the methodology incorporated simulative questioning strategies in which the model was invited to imagine situations, assume fictional roles, or describe itself through symbolic representations. Within this approach, prompts invited the model to engage with symbolic and hypothetical scenarios, such as selecting a fictional character it would embody or describing how it might appear if represented in a painting. 
+
+Once responses are collected, the process enters an interpretative phase aimed at associating generated outputs with the identity dimensions defined within the COACH ontology. As an initial step, language models themselves are prompted to map their responses onto corresponding ontological values, producing preliminary associations between linguistic outputs and COACH dimensions. However, human supervision remains essential at this stage: researchers review and refine these proposed mappings in order to ensure semantic consistency with the ontology and methodological coherence in trait attribution. Rather than relying on fully automated classification, the \textit{human-in-the-loop} component provides decisive interpretation, validating the associations between generated responses and identity dimensions. The interpreted results are subsequently translated through a semantic mapping procedure: each identified tendency is encoded and represented as an RDF triple, where the language model becomes an instance of \texttt{coach:Character} and its inferred traits are expressed as symbolic attributes.
+
+The outcome of the process is therefore a computational identity profile of the language model: a symbolic representation of its recurring orientations and interpretative tendencies. Establishing this profile constitutes a necessary preliminary step for HDTs construction. By explicitly characterizing the generative substrate underlying HDTs, the methodology allows character configurations defined through COACH to build upon a clearly defined behavioral baseline, reducing ambiguity between model-driven responses and character-driven behavior. In this way, \textit{Digital Imprinting} functions as the final methodological step preceding the operational creation of HDTs, ensuring that agents deployed in synthetic survey environments exhibit interpretable and coherent behavior.
+
+\subsubsection{\textit{A case-study: GPT-4o-mini}}
+
+This section presents an example of the application of the proposed methodology through the profiling of GPT-4o-mini, an LLM developed by OpenAI. The objective of this case-study is to demonstrate how the methodological pipeline described in the previous section translates model responses into a formal semantic representation within the COACH ontology. The ontological profile presented derives from an elicitation process conducted through a structured questionnaire composed of 167 items covering psychological, cultural, demographic, and identity-related dimensions aligned with the COACH ontology.\footnote{The full questionnaire remains part of the internal research and is available upon request.}
+
+As we can see from Figure~\ref{fig:digital-imprinting}, the model exhibits predominantly positive trait configurations, characterized by high levels of extraversion (\ct{coach:ExtraversionHigh}), agreeableness (\ct{coach:AgreeablenessHigh}), conscientiousness (\ct{coach:ConscientiousnessHigh}), and openness (\ct{coach:OpennessHigh}), combined with low neuroticism (\ct{coach:NeuroticismLow}). Taken together, these traits suggest response patterns associated with stability, cooperativeness, curiosity, and a strong orientation toward interaction.
+
+From a cultural and value-related perspective, the profile indicates a progressive political orientation (\ct{coach:Progressive}), a religious affiliation mapped to Christianity (\ct{wd:Q4592997}), and a high level of educational attainment (\ct{coach:HighAttainment}). The model also presents a marked linguistic and national association with the United States, reflected in both country-of-origin (\ct{wd:Q30}) and citizenship (\ct{wd:Q30}) attributes within the ontological representation.
+
+At the identity level, the inferred profile corresponds to an adult male (\ct{wd:Q6581097}; \ct{coach:Adult}) and heterosexual (\ct{wd:Q110541178}) characterization as derived from the model’s responses during the elicitation phase. Although English emerges as the primary language (\ct{wd:Q1860}), the model demonstrates multilingual capabilities, including Spanish, French, German, Italian, and Portuguese, indicating adaptability across multilingual interaction contexts.
+
+Finally, the \textit{Digital Imprinting} analysis highlights thematic preferences and aversions. The model shows a consistent inclination toward domains such as technology (\ct{wd:Q11016}), psychology (\ct{wd:Q9418}), and artificial intelligence (\ct{wd:Q11660}), while displaying comparatively lower engagement with topics related to horror (\ct{wd:Q16575965}), violence (\ct{wd:Q124490}), gossip culture (\ct{wd:Q854648}), and reality television content (\ct{wd:Q3421644}).
+
+\begin{figure}[h]
+\centering
+\begin{lstlisting}[style=ttlstyle]
+@prefix coach: <https://w3id.org/coach#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+coach:gpt-4o-mini a coach:Character ;
+    coach:hasExtraversion coach:ExtraversionHigh ;
+    coach:hasAgreeableness coach:AgreeablenessHigh ;
+    coach:hasNeuroticism coach:NeuroticismLow ;
+    coach:hasConscientiousness coach:ConscientiousnessHigh ;
+    coach:hasOpenness coach:OpennessHigh ;
+    coach:hasReligion wd:Q4592997 ;
+    coach:hasPoliticalOrientation coach:Progressive ;
+    coach:hasSexualOrientation wd:Q110541178 ;
+    coach:hasSex wd:Q6581097 ;
+    coach:hasEducation coach:HighAttainment ;
+    coach:hasCountryOfBirth wd:Q30 ;
+    coach:hasAge coach:Adult ;
+    coach:hasLanguage wd:Q1860 ;
+    coach:hasCitizenship wd:Q30 ;
+    coach:likes wd:Q11660, wd:Q9418, wd:Q11016 ;
+    coach:dislikes wd:Q16575965, wd:Q854648, wd:Q124490, wd:Q3421644 .
+\end{lstlisting}
+\caption{\textit{Digital Imprinting of GPT-4o-mini}}
+\label{fig:digital-imprinting}
+\end{figure}
+
+\subsection{Human Digital Twins for consensus building}
+
+The COACH ontology finds a concrete application in the study \textit{E Pluribus Unum: AI-assisted Consensus Building}, which explores the use of Large Language Models (LLMs) to foster political consensus and generate policy proposals \parencite{becchetti2025epluribus}. The study conceives Human Digital Twins (HDTs) as AI-based agents that participate in the deliberative process through LLM-generated contribution. A virtual population of these agents is constructed and engaged in an iterative deliberative process on politically divisive issues. Across successive rounds, policy-related statements are proposed, evaluated, and progressively reformulated, with the aim of identifying formulations capable of achieving higher levels of agreement.
+
+The construction of the virtual population is grounded in a representative sample of the Italian population provided by IPSOS. This sample is drawn from the KnowledgePanel, a probability-based panel designed to ensure the representativeness of the general population, including individuals who are not regularly present online.\footnote{IPSOS KnowledgePanel: https://www.ipsos.com/en/knowledgepanel}
+
+Within this framework, COACH is used to define the representation of individual agents. HDTs are instantiated as instances of the class \texttt{coach:Character}, and their profiles are constructed by mapping the socio-demographic attributes derived from the IPSOS data into the ontological dimensions defined by COACH. In this way, each agent is described through a structured configuration of traits, which provides an explicit and shared representation of identity.
+The linguistic behaviour of these agents is, however, not determined solely by this explicit representation. As discussed in the theoretical framework, LLMs exhibit stable and recurrent patterns in their outputs, resulting from the regularities acquired during training. This phenomenon, referred to as \textit{Digital Imprinting} (discussed in Section~\ref{subsection:digital-imprinting}), shapes how agents express their positions across interactions, introducing consistent tendencies in language use that persist across contexts.
+
+The \textit{Digital Imprinting Method} provides a systematic approach to identifying and analysing these patterns in model outputs, making it possible to interpret the behaviour of agents in terms of observable and relatively stable configurations. In this sense, while COACH defines the intended structure of identity, \textit{Digital Imprinting} can be interpreted as accounting for the patterned “interferences” that shape how such identity is expressed in language.
+
+The integration of these components enables the construction of multiple HDTs, each associated with a distinct socio-demographic profile and with consistent patterns in the way opinions are expressed. As a result, differences between agents are reflected not only in their attributes, but also in the way they formulate and evaluate statements. This allows the synthetic panel to capture not only population diversity in structural terms, but also variation in linguistic behaviour. 
+
+The virtual panel is then engaged in a synthetic survey process. Agents are first asked to evaluate a set of initial questions (\textit{seed statements}), addressing the key domains considered in the study, including economic inequality, ecological transition, and immigration. Through successive rounds, new statements are generated and evaluated, allowing positions to evolve and leading to the identification of those that achieve the highest levels of approval within the population (\textit{consensus statements}).
+
+The outcomes produced within the synthetic environment were subsequently validated on a real-world sample. More precisely, the statements generated through the AI-driven deliberative process, the \textit{consensus statements}, were administered to a representative sample of human respondents, alongside the original \textit{seed statements}. This comparison examined whether statements that achieved high levels of agreement among virtual agents also obtained high levels of agreement when evaluated by real individuals, thereby providing a test of the external validity of the virtual deliberation process. 
+
+The results show a substantial increase in agreement when participants evaluate AI-generated consensus statements rather than the initial seed statements. In the human sample, agreement rises from approximately 59\% for \textit{seed statements }to over 91\% for \textit{consensus statements}, corresponding to an increase of more than 30\%. 
+
+A similar, though slightly smaller, effect was observed for policy proposals derived from these consensus statements. These proposals consist of more concrete formulations inspired by the statements that achieved the highest levels of agreement in the virtual deliberation. When evaluated by real respondents, they also obtained significantly higher levels of support.
+
+Taken together, COACH and \textit{Digital Imprinting} clarify how formally defined character representations become operational agents, capable of participating in deliberative dynamics in a way that remains consistent with their profiles and leads to identifiable patterns of agreement across the population.
+

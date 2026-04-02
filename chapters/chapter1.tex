@@ -1,0 +1,519 @@
+\chapter{Theoretical Framework}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+This chapter unfolds a theoretical inquiry into the conceptual ingredients that supports this research. Although these ideas find much of their contemporary form in the computational sciences, their relevance extends far beyond technical application. They engage with broader questions about how meaning can be structured and represented, and how machines might participate in processes traditionally associated with human understanding. The intersection between these two traditions - the scientific and the humanistic - defines the ground of this research. It recalls the idea of the \textit{Two Cultures}, the enduring tension between scientific precision and humanistic interpretation \parencite{snow1959twocultures}. Yet, rather than treating this divide as an obstacle, this study approaches it as a locus of inquiry.
+The following sections explore how this intersection takes form through specific theoretical and technological frameworks that allowed the creation of coherent Human Digital Twins (HDTs). First, identity is approached as a relational notion, concerned with the conditions under which continuity and recognizability can be established over time. Second, character is introduced as the representational form through which such continuity becomes explicit and computationally accessible. On this basis, the chapter examines how meaning can be formally structured through Semantic Web technologies, with particular attention to ontologies as mechanisms for making character representations explicit and stable. Finally, it considers Large Language Models (LLMs) as the primary means through which these representations acquire linguistic expression, while also highlighting the limits of probabilistic generation when coherence and persistence are required. Taken together, these elements outline a \textit{neuro-symbolic} perspective in which explicit semantic representations and data-driven language generation are integrated to support the construction of coherent HDTs.
+
+\section{Identity as a relational construct}
+
+The question of identity has long occupied a central place in the philosophical milieu. From its earliest foundations, identity was understood as the persistence of an entity through time - the ability to recognize something as the same despite change. For a long time, this continuity was grounded in the idea of a stable being, understood as the ultimate foundation of identity. This conception found its fullest expression in the medieval tradition, where human identity was conceived within a religious and metaphysical order. The individual was defined by a nature grounded in a transcendent principle that preceded experience and determined its meaning.  Identity was not understood as something to be constructed or negotiated, but rather a pre-existing structure that guaranteed coherence and stability to individual existence \parencite{kenny2005medieval}. 
+
+The advent of modernity marks a decisive transformation in the philosophical treatment of identity. Attention reorients from substance to experience: identity is no longer assumed as a given foundation, but becomes an object of inquiry. In this transition, the unity of the subject is no longer taken as a presupposition, but examined as the result of historical, cognitive, and social processes. Experience no longer unfolds on the basis of a pre-given identity, but becomes the site from which identity takes form. This transformation becomes particularly evident in the work of Hume, where personal identity is treated as something formed through the association of different perceptions and experiences. It is no longer an inherited essence, but a way of making sense of things through change. In this view, identity does not describe what something \textit{is} in itself, but about \textit{how} it allows to recognize a certain continuity within change \parencite{hume1739treatise}. 
+If modern philosophy undermines the notion of a substantial and stable identity, sociology offers conceptual tools to navigate the resulting complexity. Among these, Max Weber’s notion of the \text{ideal type} stands out as a key methodological reference. Rather than offering a comprehensive or literal depiction of reality, the ideal type is a formal construct that foregrounds and organizes relevant traits to render complex phenomena intelligible. Through this process, multiplicity becomes comparable without being flattened or arbitrarily reduced \parencite{weber1904objectivity}. 
+
+In parallel, twentieth-century debates on identity took on a more fragmented - and in some cases explicitly pessimistic - tone. In both literature and philosophy, authors such as Pirandello, Svevo, and Proust portrayed subjects unable to reconcile themselves with a unified sense of self. The “I” emerges as a shifting constellation of roles, masks, and perspectives, none of which holds definitive authority. Identity is no longer conceived as a stable center, but rather as a fluid and often contradictory process. 
+This intuition finds a more systematic theoretical formulation in contemporary sociology, particularly in analyses that describe late modernity as a context defined by instability and constant change. Within this framework, identity is no longer conceived as a solid and enduring structure, but as something fluid, unstable and continuously renegotiated. This fragmentation of the self is not seen as a deviation, but as a structural condition of contemporary social life, in which individuals are required to constantly adapt and to negotiate multiple, shifting forms of self-presentation \parencite{bauman2000liquid}. 
+
+These dynamics are further intensified in digital environments. The spread of information and communication technologies has profoundly transformed how individuals present themselves, and how they are represented by others. Digital platforms promote the proliferation of partial, situational, and performative identities, distributed across profiles, interactions, and data traces. Subjective experience becomes increasingly fragmented, while the possibility of anchoring this multiplicity to a unified principle grows ever more elusive. In such a scenario, identity appears to depend increasingly on processes of selection, organization, and interpretation of available information. In this context, the digital sphere operates not merely as a medium of expression, but as a space of ongoing identity experimentation, where the self is shaped, tested and adapted to dynamic contexts \parencite{wallace1999psychology}. 
+
+It is within this transformation that the notion of \textit{character} is introduced. The term itself carries a semantic ambiguity: on one hand, it refers to the set of qualities that distinguish one person or thing from another, such as values, moral dispositions, ideologies, and distinctive traits; on the other, it denotes a “character” as a recognizable figure within a narrative.\footnote{Cambridge Dictionary, “character”, \url{https://dictionary.cambridge.org/it/dizionario/inglese-italiano/character}, accessed January 14, 2026.} This dual signification suggests that identity does not emerge as an immediate given, but as the outcome of a process of definition and recognition that makes an entity distinguishable, whether real or fictional.
+In this framework, \textit{character} can be conceived as a configuration of salient traits, explicitly selected and arranged according to specific descriptive criteria. This approach deliberately avoids essentialist assumptions and adopts an operational perspective centered on representation. From this standpoint, identity does not disappear from the theoretical framework but undergoes a shift in status: it is no longer treated as an intrinsic property of an entity, but as a criterion for recognition among representations. To speak of identity, then, is to examine the conditions under which continuity or correspondence between different configurations of traits can be established, rather than to define the essence of an entity. \textit{Character} functions as the representational form through which this continuity becomes observable  and computationally addressable.
+
+This framework allows for the analysis of \textit{character} and identity to extend beyond the human domain, making it applicable to entities of diverse nature. Since identity is not understood as a substantial property or intrinsic attribute, but rather as the outcome of relatively stable configurations of observable traits, it can be attributed to any entity that displays recognizable patterns. What matters is not the ontological nature of the entity, but the possibility of describing it through a structured set of interpretable and comparable features. It is precisely this generality that makes the proposed approach applicable to Large Language Models (LLMs). If identity is understood as emerging from a set of empirically observable traits, then language - the primary output of LLM - becomes the key medium through which such patterns can be detected and interpreted. Although LLMs do not possess consciousness, intentionality, or biographical continuity, they exhibit recurring tendencies in their responses, shaped by their underlying architecture and training data. These tendencies constitute configurations of traits that can be analyzed in terms of \textit{character},  a form of computational identity based on recognizable patterns rather than any ontological foundation. Reconstructing the operational identity of language models is not merely a descriptive exercise, but a conceptual prerequisite for the design of computationally coherent and controllable digital twins. In fact, by identifying recurring configurations of traits in a model’s outputs, it becomes possible to interpret and anticipate its responses, and guide its outputs in a controlled and transparent manner. 
+Within this framework, the analysis of identity is no longer grounded in anthropocentric assumptions or fixed ontological categories. Identity is instead treated as a relational and dynamic construct, emerging from the way configurations of traits are organized and interpreted within a given context. This allows the same conceptual model to be applied across different domains, supporting flexibility and reuse.
+
+\section{Semantic Web technologies for identity representation}
+
+While \textit{identity} operates as a conceptual reference, \textit{character} addresses a more practical and representational question: how can recognizability be operationally constructed once identity is no longer understood as a fixed essence? The shift from identity to character marks a transition from theoretical inquiry to representational practice, redirecting attention from what an entity \textit{is} to \textit{how} it becomes recognizable through structured configurations of meaning. Within this framework, character does not pre-exist as a given property; rather, it emerges through the selective organization and relational arrangement of traits according to shared descriptive criteria. Recognizability, therefore, is not assumed but constructed, and it depends crucially on the availability of explicit representational structures. Without such structures, character remains implicit and difficult to interpret or compare. It is precisely this requirement for explicitness and formal organization that the Semantic Web adopts as its modus operandi \parencite{bernerslee2001semanticweb}. By providing mechanisms for structuring, relating, and interpreting information in a machine-readable and semantically grounded way, Semantic Web technologies establish the conditions under which character can be operationally constructed within digital environments.
+
+\subsection{A layered system of meaning representation}
+
+In the contemporary digital environment, the central challenge no longer lies in the abundance of information, but in its organization into coherent, usable, and reusable forms of knowledge. If humans are able to make sense of partial and inconsistent information through contextual understanding, machines lack in this interpretative disposition. In computational systems, meaning does not emerge from context, nor can it be inferred implicitly: anything that remains implicit, or dependent on human interpretation, resists automated processing \parencite{brachman2004knowledgerepresentation}. The \textit{Semantic Web} arises precisely in response to this limitation, providing a way to express meaning in forms that machines can process. Rather than assuming that meaning can be derived from data itself, the Semantic Web treats meaning as something that must be constructed through representation. This construction follows a precise hierarchical organization, in which each layer provides the conditions of possibility for the next \parencite{antoniou2008semanticwebprimer}. 
+
+At the foundational layer lies the problem of reference. Before any meaning can be articulated, entities must be identifiable in a stable and unambiguous manner. This requirement finds its practical expression in U\textit{niform Resource Identifiers (URIs)}, which assign a singular identity to resources of any kind - concrete or abstract, physical or conceptual \parencite{bernerslee2005rfc3986}. By establishing a shared referential infrastructure, URIs enable heterogeneous and independent descriptions to align with the same resources \parencite{bernerslee2001semanticweb}. This process is illustrated in Figure~\ref{fig:shared-uri}, where multiple descriptions are shown to converge through a common identifier. This referential mechanism is further supported by \textit{namespaces}, which define controlled spaces of identifiers anchored to specific domains or vocabularies, thereby facilitating consistent reference across distributed descriptions \parencite{bray2009xmlnamespaces}. \\
+
+\begin{figure}[h]
+\centering
+
+\begin{tikzpicture}[
+    scale=0.80,
+    transform shape,
+    >=Stealth,
+    every node/.style={font=\footnotesize},
+    sharedresource/.style={
+        ellipse,
+        draw,
+        line width=0.6pt,
+        fill=gray!15,
+        minimum width=3.5cm,
+        minimum height=0.78cm,
+        align=center
+    },
+    secondaryresource/.style={
+        ellipse,
+        draw,
+        line width=0.5pt,
+        fill=gray!5,
+        minimum width=3.4cm,
+        minimum height=0.75cm,
+        align=center
+    },
+    literal/.style={
+        rectangle,
+        rounded corners=1.2pt,
+        draw,
+        line width=0.5pt,
+        fill=white,
+        minimum width=2.3cm,
+        minimum height=0.65cm,
+        align=center
+    },
+    edgelabel/.style={
+        font=\footnotesize\itshape
+    }
+]
+
+% Left description
+\node[sharedresource]   (book1)  at (-3.6, 0.0) {dbpedia:Les\_Misérables};
+\node[secondaryresource](author) at (-5.8, 2.0) {dbpedia:Victor\_Hugo};
+\node[literal]          (date)   at (-3.6,-2.0) {"1862"};
+
+\draw[->, line width=0.5pt] (book1) -- (author);
+\draw[->, line width=0.5pt] (book1) -- (date);
+
+% Right description
+\node[sharedresource]   (book2) at ( 3.6, 0.0) {dbpedia:Les\_Misérables};
+\node[literal]          (title) at ( 5.8, 2.0) {"Les Misérables"};
+\node[secondaryresource](lang)  at ( 3.6,-2.0) {dbpedia:French\_language};
+
+\draw[->, line width=0.5pt] (book2) -- (title);
+\draw[->, line width=0.5pt] (book2) -- (lang);
+
+% Edge labels
+\node[edgelabel] at (-4.55, 1.15) {dbo:author};
+\node[edgelabel] at (-4.45,-1.05) {dbp:pubDate};
+
+\node[edgelabel] at ( 4.85, 1.15) {foaf:name};
+\node[edgelabel] at ( 4.65,-1.00) {dbo:language};
+
+% Alignment cue
+\draw[dashed, line width=0.6pt, <->] (book1) -- (book2);
+\node[font=\scriptsize\itshape] at (0,0.28) {same URI};
+
+\end{tikzpicture}
+
+\caption{\textit{Independent descriptions can converge on the same resource through a shared URI.}}
+\label{fig:shared-uri}
+\end{figure}
+
+Reference alone, however, is not sufficient to support interpretation. While URIs and namespaces make it possible to identify resources unambiguously, they do not specify how those resources should be understood or related to one another. It is at this point that \textit{metadata} assumes a central role. Through explicit and structured statements, metadata articulates meaning by specifying what a resource is, which properties define it, and how it stands in relation to other entities. Rather than introducing new content, metadata establishes the interpretive layer through which machines can recognize, differentiate, and meaningfully relate data within a shared semantic space \parencite{signore2005representing}. 
+
+At this level of articulation, the \textit{Resource Description Framework (RDF)} provides the minimal mechanism through which metadata is formally expressed and made accessible to machines. RDF provides a simple yet powerful model for representing meaning by expressing metadata as elementary statements. Each statement captures a single semantic assertion, making explicit a relation that would otherwise remain implicit. At the core of RDF lies the \textit{triple}, a structure composed of three elements: 
+
+\begin{itemize}
+    \item A \textit{Subject}. Denotes the resource being described;
+    \item A \textit{Predicate}. Expresses a property or relation that characterizes the subject;
+    \item An \textit{Object}. Denotes the value of the relation, which may be another resource or a literal value (as we can see in Figure~\ref{fig:rdf-example}). 
+\end{itemize}
+
+
+\begin{figure}[h]
+\centering
+
+\begin{tikzpicture}[
+    scale=0.8,
+    transform shape,
+    >=Stealth,
+    every node/.style={font=\small},
+    mainresource/.style={
+        ellipse,
+        draw,
+        line width=0.5pt,
+        fill=gray!5,
+        minimum width=4.2cm,
+        minimum height=0.9cm,
+        inner sep=2pt
+    },
+    resource/.style={
+        ellipse,
+        draw,
+        line width=0.5pt,
+        fill=gray!15,
+        minimum width=4.0cm,
+        minimum height=0.9cm,
+        inner sep=2pt
+    },
+    literal/.style={
+        rectangle,
+        rounded corners=1.5pt,
+        draw,
+        line width=0.5pt,
+        fill=white,
+        minimum width=2.8cm,
+        minimum height=0.8cm,
+        inner sep=2pt
+    }
+]
+
+\node[mainresource] (top) at (0,3) {dbpedia:Les\_Misérables};
+\node[literal]      (left) at (-3.2,0) {"1862"};
+\node[resource]     (right) at (3.2,0) {dbpedia:Victor\_Hugo};
+
+\draw[->, line width=0.7pt] (top) -- node[sloped, above] {\textit{dbp:pubDate}} (left);
+\draw[->, line width=0.7pt] (top) -- node[sloped, above] {\textit{dbo:author}} (right);
+
+\end{tikzpicture}
+
+\caption{\textit{RDF triple: resource, predicate, and object (resource or literal).}}
+\label{fig:rdf-example}
+
+\end{figure}
+
+A literary fact such as \textit{Victor Hugo is the author of Les Misérables} can be expressed in RDF as a single semantic assertion. In this statement, \textit{Victor Hugo} functions as the subject; \textit{is the author} of as the predicate; and \textit{Les Misérables} as the object. The same representational mechanism applies to character-related descriptions. For example, information such as \textit{The woman has Italian nationality} can be expressed as a single RDF statement, where the individual (\textit{the woman}) is the subject; \textit{has nationality} is the predicate; and \textit{Italian nationality} is the object. Taken together, these elements form an RDF \textit{statement} asserting a relation between two resources.  This relational structure can also be represented as a directed graph, as shown in \figref{fig:rdf-triple}, where different graphical forms are used to distinguish the semantic roles involved: elliptical shapes represent resources identified by URIs, rectangular shapes indicate associated values, and the directed edge encodes the predicate, with its orientation expressing the relation between subject and object. What is ordinarily conveyed as a piece of knowledge, here is translated into an explicit relational structure that can be interpreted and processed by a machine \parencite{klyne2004rdfconcepts}. 
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    scale=0.8,
+    transform shape,
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[
+    draw,
+    ellipse,
+    fill=gray!7,
+    minimum width=4.4cm,   % più larga
+    minimum height=1.2cm,  % meno schiacciata
+    align=center
+] (subj) at (0,0) {\texttt{ex:woman1}};
+
+\node[
+    draw,
+    rounded corners=4pt,
+    fill=gray!3,
+    minimum width=2.6cm,
+    minimum height=1.0cm,
+    align=center
+] (obj) at (6.5,0) {\texttt{"Italian"}};
+
+\draw[->, thick]
+(subj.east) -- node[midway, above=5pt, xshift=-2pt, font=\small\itshape]
+{has nationality} (obj.west);
+
+\end{tikzpicture}
+\caption{\textit{RDF triple as a directed graph.}}
+\label{fig:rdf-triple}
+\end{figure}
+
+While RDF makes it possible to express semantic relations, it does not provide the means to organize those relations within a shared conceptual structure. This limitation is addressed by \textit{RDF Schema} (\textit{RDFS}), which introduces a foundational layer for structuring and constraining meaning. In particular, RDFS focuses on three key aspects:
+
+
+\begin{itemize}
+    \item \textit{The classification of resources into shared classes.} This allows individual entities to be interpreted not only in isolation, but also as instances of more general conceptual categories;
+    \item \textit{The definition of hierarchical relations among these classes.} This organizes meaning across different levels of generality;
+    \item \textit{The specification of basic constraints on properties.} This restricts the admissible interpretations of relations by specifying their type and the kinds of entities they can meaningfully connect as subject and object.
+\end{itemize}
+
+
+One of the central implications of RDFS modeling is \textit{inheritance}. When classes are organized hierarchically, instances of a subclass inherit the semantic characteristics associated with their superclasses. In this way, class hierarchies support implicit semantic generalization, allowing resources to be situated within broader conceptual categories without requiring explicit restatement. Inheritance is not only limited to classes, but also applies to properties, which participate in analogous hierarchical structures. \parencite{signore2005representing, brickley2014rdfs}.
+
+While these mechanisms allow semantic statements to be coherently organized, they remain limited in expressive power. In particular, RDFS cannot capture more complex conceptual distinctions, nor can it formally specify richer logical constraints among entities and relations. As a result, it is not sufficient to support advanced reasoning or to model knowledge in an articulated manner. To overcome these limitations, the Semantic Web adopts a more expressive formal language, OWL, which provides the foundation for ontologies \parencite{mcguinness2004owl}. 
+
+\subsection{Ontologies}
+
+The semantic mechanisms discussed so far represent sequential methodological steps through which meaning becomes explicit and computable for machines, each corresponding to a distinct aspect of semantic representation. Ontologies emerge at this stage as a unifying and formalizing layer, in which these elements are integrated within a coherent semantic framework. By combining identifiers, relations, hierarchies, and constraints into a formally defined model, ontologies go beyond mere representation and establish explicit semantic commitments about the structure of a domain \parencite{gruber1993translation}. This formalization enables automated reasoning, consistency, and semantic interoperability, allowing computational systems not only to process meaning, but also to infer new knowledge from it \parencite{mcguinness2004owl}. 
+
+The term \textit{ontology} originates in metaphysics, where it designates the philosophical investigation into the nature of being - an inquiry concerned with what exists, how entities can be categorized, and how they relate within the overall structure of reality. In this philosophical sense, ontology provides a foundational framework for articulating the basic constituents of the world and the relations that structure them. In computational fields, however, the notion of ontology has been significantly reinterpreted. Instead of functioning as a theoretical inquiry into existence, it is reconceived as a pragmatic and operational instrument for the formal modeling of domain knowledge. What matters in this context is no longer metaphysical existence as such, but the ability to make entities, categories, and relations explicit in a form that can be interpreted and processed by computational systems \parencite{guarino1998formal}. 
+
+This concept can be further clarified through an analogy with \textit{Invisible Cities}, where Italo Calvino describes the city of Ersilia - a place in which inhabitants stretch strings between houses to represent the relationships that structure their social world: kinship, exchange, authority, and affection. When the web of connections becomes too dense to navigate, the city is abandoned, leaving behind only the tangled network of threads as a visible trace of an otherwise invisible order. Ontologies operate in a similar manner: they seek to make explicit the relational structures that underpin complex systems of knowledge. Rather than functioning as static taxonomies, they constitute dynamic and evolving frameworks shaped by communities of practice, continuously refined to reflect shared conceptual commitments \parencite{calvino1974invisible}. 
+
+Multiple definitions of ontology have been proposed, each emphasizing different but complementary aspects of knowledge representation, and addressing a range of recurring conceptual themes, including:
+
+\begin{itemize}
+    \item \textit{Conceptualization.} Ontologies are grounded on the construction of abstract and simplified models of a domain, identifying the concepts and relations that are considered relevant for a given representational purpose; 
+    \item \textit{Explicit specification.} A central concern is the explicit articulation of conceptual distinctions, including the types of entities involved and the constraints governing their valid combinations, so that no essential assumptions remain implicit; 
+    \item \textit{Formal representation. }Ontologies are expressed using formal languages with precise syntax and semantics, enabling machine interpretation, automated processing, and logical reasoning; 
+    \item \textit{Shared knowledge.} Ontologies capture knowledge that is intended to be shared and reused, supporting interoperability by providing a common conceptual reference that can be adopted across heterogeneous systems  \parencite{gruber1993translation,guarino1998formal, studer1998,borst1997engineering}.
+\end{itemize}
+
+From this perspective, an ontology can be understood as a formal structure that defines a shared vocabulary of terms, along with the logical relationships that connect them. By making these structures explicit and machine-interpretable, ontologies enable consistent interpretation, reduce ambiguity, and support automated reasoning. Depending on the scope and level of abstraction at which they are defined, ontologies can be further distinguished according to their degree of generality. In particular, three main categories can be identified: 
+
+\begin{itemize}
+    \item \textit{Top-level (or upper) ontologies.} Define very broad and general concepts that are not tied to any specific domain or problem area, making it theoretically possible to create unified top-level ontologies that can be shared across large communities;
+    \item \textit{Domain and task ontologies. } Provide more specialized vocabularies. Domain ontologies focus on the terminology relevant to a specific subject area (e.g., medicine or automotive engineering); while task ontologies model activities or processes (e.g., diagnosis or planning); 
+    \item \textit{Application ontologies.} Define concepts and relations tailored to a specific application context, combining domain-specific knowledge with task-related structures to support concrete use cases. Unlike domain or task ontologies, they are closely tied to particular systems or applications and adapt more general conceptual models to operational requirements.
+\end{itemize}
+
+This classification highlights how ontologies can be constructed and applied at different levels of granularity, depending on the scope and purpose of the modeling task. More abstract ontologies operate at a coarse-grained level, providing general conceptual reference; while more specific ontologies introduce finer-grained distinctions tailored to particular domains, tasks, and applications \parencite{gruber1993translation,guarino1998formal}.
+
+This layered organization provides the structural foundations for the construction of \textit{character}. As anticipated, character is not treated as a pre-defined or inherited entity, but as the outcome of a gradual process in which traits are explicitly identified, related, and organized within a shared semantic structure. Through this process, entities take form within the digital domain through the relation of their trait configurations, rather than through intrinsic properties. In this sense, character construction follows the same methodological logic that underpins the Semantic Web. Meaning is progressively articulated through explicit representational choices, rather than assumed as given, and stabilizes only insofar as relations and distinctions are formally specified.
+
+\section{Large Language Models: the voice of Character }
+
+The previous section has focused on the modeling of character as a structured configuration of traits, formalized through explicit semantic representations. Once a character has been modeled, a further step becomes necessary: giving that character a \textit{voice}. In this context, voice is not understood as subjective expression or intentional communication, but as a mode of linguistic manifestation. Voice designates the capacity of a character to produce language and to respond to inputs in a manner that remains consistent with its modeled configuration of traits. Through voice, character becomes operationally accessible: it can be queried, can respond to inputs, and can participate in interactions in a manner consistent with its modeled traits.
+
+For a character to manifest itself linguistically, a mechanism that translates explicit configuration of traits into coherent linguistic output is required. Large Language Models (LLMs) provide precisely such a mechanism.  At their core, these models are trained to predict the next unit of text, or \textit{token}, given a context. Repeated at scale, this process enables them to capture stable patterns of language use without explicitly learning rules, concepts, or structured representations of the world \parencite{brown2020gpt3,jurafsky2025llm}. What LLMs learn, therefore, is not meaning understood as reference to external objects or as grounded conceptual knowledge, but regularities in how words and expressions are used across contexts \parencite{piantadosi2022meaning,borchmann2025languagemodels}. This view is consistent with distributional theories of meaning, according to which linguistic expressions derive their significance from patterns of co-occurrence \parencite{firth1957synopsis, zhang2024distributional}. LLMs provide a computational realization of this idea by learning systematic patterns among linguistic forms in large-scale human-produced text. From this perspective, what emerges in LLMs is not experiential knowledge, but the ability to reproduce and operate over linguistic regularities. They do not operate on the basis of intrinsic conceptual understanding, but rather through the statistical modeling of linguistic regularities observed in large-scale training corpora. Their ability to generate text that appears semantically and syntactically plausible derives from the internalization of probabilities of co-occurrence among words, structures, and contexts \parencite{brickley2014rdfs}. 
+
+\subsection{Types of regularities }
+
+The coherence of a character across interactions can be understood as the effect of stable linguistic regularities that structure its repeated expression over time. In LLMs, such stability is not imposed through explicit rules or constraints, but emerges from the regularities learned during training \parencite{bender2021parrots}. To understand how a modeled character can maintain continuity through language, it is therefore necessary to examine the kinds of linguistic regularities LLMs acquire. These regularities are shaped during the \textit{pre-training} phase, in which the model is exposed to large-scale textual data and optimized to predict linguistic continuations. Through repeated exposure to patterns of language use, the model internalizes stable tendencies that can later be observed across different levels of linguistic organization. These patterns concern not only which elements tend to co-occur, but also how they are commonly arranged. In natural languages, the ordering of elements is typically constrained, even though the degree of rigidity varies across languages. For example, in English and German, adjectives typically precede the noun they modify (e.g.\ \textit{beautiful girl} and \textit{sch\"ones M\"adchen}), while in French adjectives often follow the noun, which functions as the head of the phrase (e.g.\ \textit{un acteur fameux}). The regularities that can be acquired during the pre-training phase can be distinguished across different linguistic dimensions:
+
+\begin{itemize}
+
+\item \textit{Morpho-syntactic regularities.} They learn how words are typically ordered within sentences, how grammatical dependencies are distributed across clauses, and how agreement relations are maintained. This allows them to generate syntactically well-formed utterances without relying on explicit grammatical rules. Given an incomplete construction such as \textit{the professor said that \_\_\_}, the model tends to produce a continuation compatible with a declarative subordinate clause. Such behavior does not reflect knowledge of grammar as a formal system, but the statistical configurations encountered during training. Grammar, in this sense, emerges as a probabilistic structure derived from linguistic practice rather than as an internally represented set of rules;
+
+\item \textit{Semantic regularities.} Words and expressions that frequently co-occur within similar contexts become associated, allowing the model to reproduce patterns of meaning without possessing conceptual understanding. When prompted with a sequence such as \textit{with roses, dahlias, and peonies, I was surrounded by \_\_\_}, the model is likely to generate \textit{flowers}. This response does not presuppose an internal representation of botanical categories, but reflects a learned association between lexical items and their typical semantic environments. Meaning, in this framework, is not grounded in reference to the world, but distributed across patterns of linguistic usage \parencite{zhang2024distributional};
+
+\item \textit{Pragmatic and stylistic regularities.} They learn how language functions differently across communicative situations, recognizing patterns associated with distinct genres, registers, and intentions. The same underlying mechanism allows the model to adapt its output to emails, narratives, technical explanations, or argumentative texts. Similarly, stylistic features characteristic of particular authors, genres, or historical periods can be reproduced insofar as they correspond to recurrent configurations in the training data. From this perspective, an LLM can be understood as a potentially infinite process of rewriting and recombination, comparable to \textit{Exercises in Style}.
+
+\end{itemize}
+
+Taken together, these regularities constrain how language can be structured and used. By operating at different levels, they ensure that the linguistic manifestation of a character does not vary arbitrarily across interactions. The recognizability of character through voice thus depends on the stability of these regularities rather than on explicit rules or representations \parencite{jurafsky2025llm,bommasani2021foundation}. 
+
+\subsection{From regularities to language generation}
+
+The regularities described in the previous section account for what LLMs acquire during the pre-training phase. To understand how these regularities are used, it is necessary to situate LLMs within the broader class of \textit{Generative Artificial Intelligence} and to examine the architectural mechanisms that support language generation. Generative AI refers to a class of computational systems designed to produce new data instances—such as text, code, speech, or images—by learning the statistical structure of their training data. LLMs are a specific instantiation of this paradigm, in which generation takes the form of language modeling. 
+
+At a basic level, a language model is a system that, given a sequence of tokens, computes the probability of the next token conditioned on the preceding ones. Formally, for a sequence of tokens $w_1, w_2, \dots, w_{i-1}$, the model estimates the conditional probability: \[P(w_i \mid w_{<i}).\] During pre-training, the model is trained to minimize prediction error by repeatedly estimating the next token in large textual corpora \parencite{jurafsky2025llm,bommasani2021foundation}. 
+
+The fundamental intuition behind language generation is that a model capable of predicting the next token can also be used to generate text. Once training is complete, generation proceeds by repeatedly applying the same predictive operation learned during pre-training. At each step, the model produces a probability distribution over the vocabulary, indicating how likely each possible next token is given the current context. One token is then selected from this distribution and appended to the sequence. This selection process is commonly referred to as \textit{sampling}. By sampling a token from the predicted distribution, adding it to the context, and using the updated sequence to predict the next distribution, the model generates text incrementally. By repeating this procedure, the model generates text from left to right, with each newly generated token becoming part of the context for subsequent predictions. Text generation thus unfolds as an \textit{autoregressive process}, conditioning each prediction on both the initial input and the tokens generated so far. A direct consequence of this formulation is that language generation is inherently \textit{conditional}. The model does not produce text independently, but always continues from a given input sequence, commonly referred to as a \textit{prompt}. By shaping this input appropriately, different language tasks can be formulated as instances of conditional text generation. Tasks such as classification, question answering, summarization, or translation differ not in the underlying generative mechanism, but in how the input context is specified and how the resulting output is interpreted. Language generation can therefore be understood as the step-by-step activation of the statistical regularities learned during pre-training in response to a given context \parencite{jurafsky2025llm}. 
+
+\subsubsection{The Transformer architecture}
+
+The ability of LLMs to activate and exploit linguistic regularities during generation is grounded in the architectural properties of the \textit{Transformer}. Introduced as an alternative to recurrent and convolutional sequence models, the Transformer departs from sequential processing and instead relies on a mechanism of global contextual interaction, allowing each element of a sequence to be processed in relation to all others. This architectural choice is particularly well suited to language modeling, where long-range dependencies, hierarchical structures, and contextual sensitivity play a central role in shaping linguistic regularities \parencite{vaswani2017attention}. 
+
+A transformer is a deep neural network architecture, and, as such, it operates exclusively on numerical representations. This means that linguistic input cannot be processed directly in its symbolic form, but must first be converted into a numerical format suitable for neural computation. Before any contextual processing takes place within the Transformer, the input text therefore undergoes a pre-processing stage whose function is to provide the vectorial representations on which all subsequent operations are performed \parencite{goldberg2017nnlp}. This process begins with \textit{tokenization}. Instead of operating on whole words, the input text is segmented into smaller units called \textit{tokens}, which may correspond to words, subword fragments, or punctuation marks. Each token is then mapped to a vector, that is, a finite list of numerical values, using an embedding function learned during training. These embedding representations can be seen as defining locations within a high-dimensional numerical space learned from data. This space reflects regularities in how tokens are used across linguistic contexts: tokens that tend to appear in similar environments are associated with nearby vectors, whereas tokens with distinct patterns of usage occupy more distant regions of the space, as we can see from \textit{Figure~\ref{fig:text-to-embeddings}}. However, token embeddings alone do not encode any information about word order. Since the Transformer architecture does not process input sequentially, it has no inherent notion of which token comes before or after another. To address this limitation, positional information is explicitly introduced by means of positional embeddings. For each position in the input sequence, a dedicated vector representation is generated and added to the corresponding token embedding. The resulting vector thus jointly represents both the identity of the token and its position within the sequence \parencite{jurafsky2026transformers,goldberg2017nnlp}. 
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    scale=0.80,
+    transform shape,
+    >=Stealth,
+    every node/.style={font=\footnotesize},
+    token/.style={
+        rectangle,
+        draw,
+        rounded corners=1pt,
+        fill=gray!8,
+        minimum width=1.15cm,
+        minimum height=0.48cm,
+        inner sep=2pt,
+        align=center
+    },
+    labelstyle/.style={
+        font=\footnotesize\itshape,
+        align=center
+    },
+    point/.style={
+        circle,
+        fill=black,
+        inner sep=1.5pt
+    }
+]
+
+% =========================
+% LEFT BLOCK: token -> vector mapping
+% =========================
+\node[labelstyle] at (-4.2, 4.55) {token-to-vector mapping};
+
+% tokens
+\node[token] (t1) at (-7.2, 3.55) {the};
+\node[token] (t2) at (-5.8, 3.55) {main};
+\node[token] (t3) at (-4.1, 3.55) {character};
+\node[token] (t4) at (-2.3, 3.55) {of};
+\node[token] (t5) at (-0.9, 3.55) {the};
+\node[token] (t6) at (0.8,  3.55) {novel};
+
+% arrow targets
+\coordinate (a1) at (-7.2, 2.55);
+\coordinate (a2) at (-5.8, 2.55);
+\coordinate (a3) at (-4.1, 2.55);
+\coordinate (a4) at (-2.3, 2.55);
+\coordinate (a5) at (-0.9, 2.55);
+\coordinate (a6) at (0.8,  2.55);
+
+% arrows
+\draw[->, line width=0.4pt] (t1.south) -- (a1);
+\draw[->, line width=0.4pt] (t2.south) -- (a2);
+\draw[->, line width=0.4pt] (t3.south) -- (a3);
+\draw[->, line width=0.4pt] (t4.south) -- (a4);
+\draw[->, line width=0.4pt] (t5.south) -- (a5);
+\draw[->, line width=0.4pt] (t6.south) -- (a6);
+
+% vector columns
+\node[font=\tiny] at (-7.2, 0.55) {$
+\left[\begin{array}{c}
+-0.0164\\ 0.0110\\ 0.0062\\ -0.0024\\
+-0.0027\\ 0.0143\\ -0.0166\\ 0.0079\\
+\vdots\\ 0.0111
+\end{array}\right]$};
+
+\node[font=\tiny] at (-5.8, 0.55) {$
+\left[\begin{array}{c}
+0.0184\\ 0.0170\\ -0.0000\\ -0.0190\\
+0.0039\\ 0.0022\\ -0.0141\\ 0.0054\\
+\vdots\\ -0.0030
+\end{array}\right]$};
+
+\node[font=\tiny] at (-4.1, 0.55) {$
+\left[\begin{array}{c}
+0.0133\\ -0.0120\\ 0.0122\\ -0.0197\\
+0.0119\\ 0.0115\\ 0.0112\\ 0.0066\\
+\vdots\\ -0.0177
+\end{array}\right]$};
+
+\node[font=\tiny] at (-2.3, 0.55) {$
+\left[\begin{array}{c}
+0.0199\\ 0.0111\\ -0.0072\\ 0.0189\\
+-0.0000\\ 0.0000\\ -0.0027\\ -0.0142\\
+\vdots\\ -0.0085
+\end{array}\right]$};
+
+\node[font=\tiny] at (-0.9, 0.55) {$
+\left[\begin{array}{c}
+-0.0164\\ 0.0110\\ 0.0062\\ -0.0024\\
+-0.0027\\ 0.0143\\ -0.0166\\ 0.0079\\
+\vdots\\ 0.0111
+\end{array}\right]$};
+
+\node[font=\tiny] at (0.8, 0.55) {$
+\left[\begin{array}{c}
+0.0104\\ -0.0122\\ -0.0054\\ -0.0013\\
+-0.0001\\ -0.0183\\ 0.0019\\ -0.0138\\
+\vdots\\ -0.0144
+\end{array}\right]$};
+
+% =========================
+% RIGHT BLOCK: embedding space
+% =========================
+
+% Titolo alla stessa Y del sinistro
+\node[labelstyle] at (6.45, 4.55) {embedding space};
+
+% Origine centrata verticalmente rispetto al blocco sinistro:
+% il blocco sinistro va da y≈-0.70 (fondo matrici) a y≈3.55 (top token)
+% centro ≈ 1.42 → usiamo 1.40 come origine
+\coordinate (O) at (6.0, 1.40);
+
+% Assi
+\draw[->, line width=0.4pt] (4.75, 1.40) -- (8.35, 1.40);
+\draw[->, line width=0.4pt] (6.0, -0.35) -- (6.0,  3.75);
+
+% Secondary vectors
+\draw[->, gray!80, line width=0.35pt] (O) -- (5.22, 3.12)
+    node[above left, inner sep=2pt] {reader};
+\draw[->, gray!80, line width=0.35pt] (O) -- (5.55, 2.45)
+    node[left, inner sep=3pt] {characters};
+\draw[->, gray!80, line width=0.35pt] (O) -- (4.62, 1.46)
+    node[left, inner sep=3pt] {identity};
+\draw[->, gray!80, line width=0.35pt] (O) -- (6.28, -0.22)
+    node[below, inner sep=3pt] {dialogue};
+\draw[->, gray!80, line width=0.35pt] (O) -- (7.85, 0.45)
+    node[right, inner sep=2pt] {chapters};
+
+% Dense cluster
+\draw[->, gray!55, line width=0.25pt] (O) -- (7.60, 1.22)
+    node[right, font=\scriptsize, text=black!70, inner sep=2pt] {human};
+\draw[->, gray!55, line width=0.25pt] (O) -- (7.45, 1.05)
+    node[right, font=\scriptsize, text=black!70, inner sep=2pt] {author};
+\draw[->, gray!55, line width=0.25pt] (O) -- (7.75, 1.30)
+    node[right, font=\scriptsize, text=black!70, inner sep=2pt] {description};
+
+% Highlighted vector: character
+\draw[->, line width=1.1pt] (O) -- (7.20, 2.45)
+    node[above right, inner sep=4pt, font=\large\bfseries\itshape] {character};
+
+\end{tikzpicture}
+
+\caption{\textit{Each token is mapped to a vector (left); semantically related words occupy nearby directions in the embedding space (right).}}
+\label{fig:text-to-embeddings}
+\end{figure}
+
+Once the input has been represented in its vectorial form, the sequence of embeddings is passed through a \textit{Transformer Block}, where contextual processing takes place. The core mechanism governing this phase is \textit{self-attention}, whose role is to identify which other tokens in the sequence matter for interpreting a given token. Rather than treating all surrounding words as equally important, attention allows the model to assign different degrees of importance to different tokens, depending on the context in which they appear. 
+
+The basic intuition behind attention is straightforward: the interpretation of a token often depends on other elements in the sentence, and not all of them contribute in the same way. The attention mechanism operationalizes this idea by computing, for each token, a set of weights that indicate how much information should be taken from every other token when updating its representation. Tokens that are more informative for the current context receive higher weights, while less relevant tokens have a smaller influence. This process is particularly important for handling linguistic ambiguity. Consider the token \textit{character}. The same initial vector is used whether the token appears in \textit{the main character of the novel} or in \textit{a person of strong character}. Prior to contextual processing, the model does not distinguish between these uses, as the token is associated with a single embedding representation. The distinction emerges only through interaction with surrounding tokens. In the first case, words such as \textit{main} and \textit{novel} indicate a narrative meaning, referring to a fictional entity, whereas in the second case tokens such as \textit{strong} and \textit{person} signal an abstract trait related to personality or moral disposition. Through the attention mechanism, the model assigns greater weight to different contextual tokens in each case, which leads to different updates of the representation of \textit{character}. As a result, the same token gives rise to distinct contextualized representations depending on how it is used within the sentence.
+
+Transformer models do not rely on a single set of attention weights. Instead, they employ \textit{multi-head attention}, in which several attention mechanisms operate in parallel within the same layer. The motivation for this design choice is that different aspects of contextual information may be relevant at the same time, and no single attention pattern is sufficient to capture all of them. Each attention head has its own set of parameters and computes attention independently from the others. As a result, different heads can focus on different relationships within the same input sequence. Some heads may attend primarily to local syntactic dependencies, such as modifier–head relations, while others may capture longer-range semantic associations or discourse-level patterns.  \parencite{vaswani2017attention,jurafsky2026transformers}. 
+
+The outcome of this process is a set of token representations that incorporate information from the surrounding context. However, in the secondThe Transformer layer includes an additional component that operates on each token representation individually. This component is the \textit{feed-forward layer}, also referred to as a multilayer perceptron. The feed-forward layer processes one token at a time, applying the same transformation independently to each representation. Unlike attention, it does not allow tokens to exchange information with one another. Its role is instead to further transform the contextualized representation of each token, refining the information that has already been gathered. In simple terms, while attention determines which other tokens are relevant for interpreting a given token, the feed-forward layer determines how the resulting information should be internally reorganized. This step allows the model to make token representations more precise and expressive. For example, once attention has established that a token such as \textit{cat} refers to an animate entity acting as the subject of a sentence, the feed-forward layer reinforces this interpretation by reshaping the representation accordingly. No new contextual information is added at this stage; rather, the existing information is processed and strengthened so that it can better support subsequent predictions.
+
+Taken together, the attention mechanism and the feed-forward layer define the internal structure of a Transformer block. These two operations are applied in sequence, first allowing information to be shared across the input sequence and then refining each token representation individually. Transformer models are built by stacking multiple blocks of this kind. As token representations move through successive layers, the same sequence of operations is applied again and again. At each layer, tokens first exchange information with other tokens through attention and are then transformed individually by the feed-forward component. Because this process is repeated, each layer builds on the representations produced by the previous one. Early layers tend to capture relatively simple and local patterns, while later layers combine information coming from a wider portion of the input and reflect more abstract relationships. 
+
+After the sequence of representations has passed through the stack of Transformer layers, the model must convert this internal state into a concrete linguistic output. In autoregressive language models, this output takes the form of a prediction about the next token in the sequence. To make this prediction, the model uses the representation associated with the last position of the input. This representation can be seen as a compact summary of everything that has been processed so far. However, it is still only a numerical vector and does not correspond directly to any word. In order to produce an output, the model must relate this vector to the set of tokens it can generate, known as the vocabulary. This step is carried out by applying a linear transformation that compares the final representation with all possible tokens in the vocabulary. The result of this comparison is a list of numerical scores, one for each token, which indicate how well each token fits as a continuation of the given context. Tokens that are more compatible with the preceding input receive higher scores, while less compatible ones receive lower scores. These scores are then transformed into probabilities through a \textit{softmax function}, which normalizes them so that they form a probability distribution over the vocabulary. The model can then select one token from this distribution and append it to the input sequence. By repeating this procedure, the model generates text one token at a time, always conditioning each new prediction on the sequence generated so far \parencite{vaswani2017attention,jurafsky2026transformers}. 
+
+\subsection{\textit{Digital Imprinting}: the computational character of LLMs}
+\label{subsection:digital-imprinting}
+
+
+The term \textit{imprinting} originates in ethology, where it designates a process through
+which early and repeated exposure to specific stimuli produces lasting and recognizable behavioral patterns. Imprinting does not presuppose conscious learning or
+reflective understanding; rather, it describes a form of stabilization in behavior that
+emerges from structured interaction with an environment. What makes the notion
+particularly suggestive is its emphasis on persistence: once formed, the imprint
+tends to endure, shaping future responses in a relatively stable manner \parencite{lorenz1966companions}. 
+
+The notion of \textit{Digital Imprinting} is introduced here to describe a related dynamic within the computational domain. During pre-training, LLMs are exposed to textual data that function as their primary formative context. Through repeated optimization over this data, the models internalize statistical regularities that do not remain neutral, but consolidate into enduring tendencies \parencite{bender2021parrots}. These tendencies leave a trace - a digital imprint - on the model’s subsequent behavior, shaping how it responds across contexts. \textit{Digital imprinting}, in this sense, refers to the emergence of persistent and identifiable configurations in a model’s outputs, resulting from the combined effects of its architecture and its training corpus. It does not imply intention, consciousness, or understanding, but captures the fact that LLMs systematically reproduce specific orientations and tendencies.
+
+These recurrent configurations do not remain confined to isolated linguistic phenomena. When observed across a sufficiently large number of interactions, they stabilize into coherent patterns that make the model’s behavior recognizable and comparable over time. In this sense, \textit{Digital Imprinting} can be understood as the \textit{computational character} of LLMs: not an intrinsic or psychological property, but an operational configuration of traits that emerges from language use. 
+Because language constitutes the primary medium through which LLMs manifest their internal structure, it becomes the privileged site for identifying such imprints. The model’s outputs function as observable traces through which its characteristic tendencies can be reconstructed and analyzed.
+
+This perspective introduces a complementary relation between character and voice. In the previous sections, LLMs were intended primarily as mechanisms for giving voice to a modeled character, enabling its traits to manifest linguistically. \textit{Digital imprinting} highlights the reverse direction: the possibility of reconstructing character from voice. When linguistic output is examined across interactions, recurrent patterns of expression, response, and orientation become observable. These patterns allow characteristic tendencies to be grouped, compared, and distinguished, making it possible to infer a stable configuration of traits from language use alone. In this sense, language assumes a \textit{categorizational role}. This role is not conceptual or semantic, but operational and inferential. Character is not derived from what the model states, but from how it consistently responds across contexts. Linguistic behavior functions as empirical evidence through which characteristic configurations can be identified and analyzed. \textit{Digital imprinting} thus enables a reversal of the modeling process: from linguistic manifestation back to the operational characterization of the system.
+
+Crucially, this notion of character remains strictly non-anthropological. The computational character of an LLM does not presuppose self-awareness, intentionality, or biographical continuity. It is instead defined by the stability of its responses across contexts, prompts, and tasks. Character, in this framework, is not something the model possesses, but something that can be \textit{inferred} from patterns of behavior. \textit{Digital Imprinting} thus names a relational property, emerging only through systematic comparison and interpretation of outputs. The section \hyperref[sec:ai-digital-imprinting]{\ref*{sec:ai-digital-imprinting}} will examine how such an imprint can be identified and systematically characterized through the analysis of linguistic behavior through the \textit{AI-Digital Imprinting Method}. 
+
+\section{Toward an hybrid approach }
+
+The previous sections have outlined a layered account of identity, character, and language in computational systems. Identity has been introduced as a relational frame: a conceptual model that specifies how continuity and recognizability can be established across configurations of traits. Character has been defined as the representation of this model, namely the explicit and structured articulation through which identity becomes formally specified and computationally accessible. Semantic Web technologies, and ontologies in particular, have been presented as the means by which such representations can be constructed and maintained. Finally, LLMs have been examined as mechanisms capable of giving voice to character, allowing these representations to manifest through linguistic interaction. While this framework provides a coherent conceptual structure, its practical instantiation raises two interconnected issues. First, the probabilistic nature of language generation makes it difficult to establish a stable and interpretable link between character representations and linguistic output. Second, structured representations are necessarily abstract from reality and can only function as selective surrogates for human agents. The following sections address these two limitations in turn and motivate the need for a \textit{hybrid approach} capable of mediating between structured character models and data-driven language generation.
+
+\subsection{Limits of LLMs}
+
+Despite the layered articulation, the linguistic voice through which character is realized remains intrinsically fragile. The responses produced by LLMs are often coherent, largely due to the amount of patterns that these models internalize during training. Grammatical structures, stylistic conventions, and recurrent modes of expression are reproduced with considerable fluency. Yet this coherence is grounded in a specific mode of operation: probabilistic language generation. Each utterance emerges from the estimation of likely continuations and their subsequent sampling, rather than from an assessment of consistency with an explicit representation of character \parencite{bender2021parrots}. 
+
+This fragility is further accentuated by the phenomenon of \textit{Digital Imprinting}. During training, LLMs internalize relatively stable tendencies that influence how they express themselves, which assumptions they privilege, and which evaluative orientations they tend to adopt. These tendencies are not introduced at the moment of interaction, but are sedimented over time through prolonged exposure to large textual corpora \parencite{bommasani2021foundation}. They give rise to an implicit computational character that precedes any externally specified character and continues to shape linguistic behavior even when explicit instructions are provided. Language generation is therefore never neutral, but always mediated by inherited regularities.
+
+When LLMs are expected to function as the voice of a specific character, the coexistence of probabilistic generation and \textit{Digital Imprinting} becomes particularly problematic. The intended character and the model’s implicit character operate simultaneously, without a clear mechanism for coordination. As a result, variation in linguistic behavior cannot be clearly attributed to the underlying character representation, and the link between character and linguistic output remains uncertain. For linguistic output to function as a meaningful realization of character, two criteria must be satisfied: 
+
+\begin{enumerate}
+  \item \textit{Identification of the model’s implicit character (Digital Imprinting).} Identifying and characterizing this implicit character provides a baseline for interpreting the model’s behavior. Without such a baseline, variations in linguistic output remain opaque and cannot be clearly attributed to either the intended character or to the model’s inherited \textit{Digital Imprinting};
+
+  \item \textit{Guiding language generation through character.} By formally articulating the traits and relations that constitute a character, it becomes possible to guide linguistic output toward a coherent configuration of traits.
+\end{enumerate}
+
+Taken together, these considerations show that probabilistic language generation alone cannot guarantee a stable and interpretable relation between character representation and linguistic output. Without an explicit mechanism to align generated language with an intended character, model behavior remains influenced both by stochastic variation and by patterns inherited during training. As a result, linguistic responses cannot be reliably interpreted as the expression of a coherent character over time. The following section examines whether a different architectural approach can provide such a mechanism.
+
+\subsection{Limits of human surrogates}
+
+In this work, Human Digital Twins (HDTs) are not understood as replicas of real entities, but as representational constructs. An HDTs does not attempt to reproduce a person in their entirety; instead, it is designed to \textit{stand in} for a human agent in specific situations, allowing reasoning, interaction, or analysis to take place without direct access to the person themselves.
+
+This way of understanding HDTs is grounded in a view within knowledge representation, according to which representations function as \textit{surrogates} for the entities they describe: a surrogate is not defined by completeness, but by its purpose. Any representation must specify what it is a surrogate for and which aspects of the original it aims to capture. Because a representation is always different from the thing it represents, perfect fidelity is impossible in principle. Every surrogate necessarily simplifies reality, omits details, and introduces assumptions. This limitation does not arise from flawed reasoning or insufficient formalization, but from the unavoidable gap between representation and reality. Any attempt to model a complex entity requires choices about what to include, what to abstract away, and which relations to make explicit. These choices define the scope and limits of the surrogate and determine the kinds of inferences it can support \parencite{davis1993knowledge}. When the surrogate in question is a HDT, this inevitability of abstraction becomes a defining feature rather than a shortcoming.
+
+Human agents are historically situated, socially embedded, and context-dependent. Their behavior cannot be exhaustively captured by a finite set of variables or rules. For this reason, an HDT must be understood as a selective construct that models only those traits, dispositions, or patterns of behavior that are relevant for a given purpose. Its identity is therefore not grounded in exhaustive correspondence with an individual, but in \textit{intended reference}: what aspects of a person it is meant to stand in for, and within which epistemic and operational boundaries it is expected to function.
+
+While this explicit structure enables semantic clarity and control, it also restricts expressive capacity and limits the ability to capture variability, nuance, and situational responsiveness. In fact, if considered in isolation, purely symbolic HDTs mirror, in an inverted form, the limitations observed in LLM-based systems. Where LLMs offer expressive richness without explicit structure, symbolic surrogates offer structure without expressive flexibility. In both cases, the difficulty lies not in the inadequacy of a single component, but in the absence of a mechanism capable of mediating between structured representation and linguistic behavior.
+
+\subsection{Neuro-symbolic AI as a possible solution}
+
+The analyses developed in the previous sections highlight two complementary sources of limitation in the construction of computational character. On the one hand, LLMs excel at producing fluent and context-sensitive linguistic behavior, but they do so without explicit semantic grounding or stable links to structured representations of character. As a result, linguistic output can vary across interactions in ways that are difficult to interpret or to relate consistently to an underlying set of traits. On the other hand, formal HDTs grounded in structured knowledge representations provide semantic clarity and interpretability, but necessarily rely on abstraction. In doing so, they struggle to capture the variability, contextual sensitivity, and expressive richness that characterize human language and interaction. Taken separately, neither of these approaches is sufficient to support a stable and accountable notion of computational character. Systems that rely primarily on probabilistic language generation tend to suffer from opacity and inherited biases, as their linguistic behavior cannot be reliably traced back to explicit character representations. Purely symbolic surrogates, by contrast, offer clarity and control at the cost of flexibility, resulting in rigid models that struggle to support expressive and context-sensitive interaction. The core issue, therefore, lies not in the inadequacy of either component on its own, but in the absence of an explicit mechanism capable of mediating between structured character representations and their linguistic realization.
+
+Neuro-symbolic AI offers a way to bridge this divide by combining symbolic and neural components within a single architectural framework. In this approach, symbolic representations define character in explicit terms - by specifying traits, relations, and constraints - while neural language models provide the means through which these structures are expressed in interaction. Each component compensates for the limitations of the other: symbolic models anchor meaning and support interpretation, while language models enable flexibility, nuance, and contextual sensitivity \parencite{sheth2023neurosymbolic,garcez2009neuralsymbolic}. 
+
+In the context of this thesis, the symbolic component of the neuro-symbolic approach is concretely realized through the COACH (Character Of A Character) ontology, which models character as a structured configuration of traits and provides a shared semantic framework for defining character representations \parencite{coach2024}. 
+
+ Within this framework, the COACH ontology (which will be discussed in detail in \hyperref[chap:chapter3]{Chapter~\ref*{chap:chapter3}}) serves two complementary functions. First, it supports the identification of latent linguistic tendencies exhibited by LLMs through the AI-Digital Imprinting Method, thereby enabling the reconstruction of their computational character. Second, it enables the construction of coherent character models intended to guide language generation. By explicitly representing traits, relations, and constraints that define a character, the ontology enables the formulation of structured character models that can be used as semantic references during interaction. 
+
+ When language generation is guided by such a representation, differences between characters are reflected directly in linguistic behaviour. These differences do not concern stylistic variation alone, but also affect modes of expression, recurrent viewpoints, and evaluative orientations. For example, a character modeled as a young university graduate will tend to adopt different registers, argumentation styles, and opinion patterns than a character modeled as an older individual with a different educational background. In both cases, the observed linguistic differences are grounded in explicit semantic distinctions encoded in the ontology. By integrating ontological representations within a neuro-symbolic architecture, character is no longer inferred indirectly from linguistic behaviour, nor imposed as an external constraint, but formally represented as a mediating structure between representation and language. This mediating role is essential whenever linguistic output is expected to remain coherent, interpretable, and comparable across interactions. Without an explicit semantic layer capable of structuring character-related distinctions, probabilistic generation remains episodic and context-bound, making continuity and accountability unattainable. The framework outlined here therefore does not address an abstract modeling preference, but defines the minimal conceptual requirements for systems in which identity and character must persist over time.
+
+
+
+
+
+
+
+
+
+

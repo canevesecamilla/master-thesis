@@ -1,0 +1,167 @@
+\documentclass[a4paper,12pt,oneside,titlepage]{toptesi}
+
+% Lingua e codifica
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{csquotes}
+
+% Matematica e chimica
+\usepackage{amsmath,amssymb,mathtools,nccmath}
+\usepackage[version=4]{mhchem}
+\numberwithin{figure}{chapter}
+
+% Impaginazione e grafica
+\usepackage[hidelinks]{hyperref}
+\usepackage{topfront}
+\usepackage{booktabs}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{seqsplit}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{emptypage}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{gensymb}
+\usepackage{changepage}
+\usepackage{verbatim}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{colortbl}
+\usepackage{forest}
+\usepackage[section]{placeins}
+\usetikzlibrary{positioning,calc,arrows.meta,shapes.geometric}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage{doi}
+
+\newcommand{\ct}[1]{\texttt{\seqsplit{#1}}}
+\emergencystretch=2em
+
+\raggedbottom
+\setlength{\textfloatsep}{30pt}
+\setlength{\intextsep}{30pt}
+
+% Listings
+\lstdefinestyle{ttlstyle}{
+    basicstyle=\ttfamily\small\color{black!70},
+    backgroundcolor=\color{gray!3},
+    frame=single,
+    rulecolor=\color{gray!25},
+    framesep=6pt,
+    framerule=0.4pt,
+    showstringspaces=false,
+    breaklines=true,
+    columns=fullflexible
+}
+
+% Bibliografia
+\usepackage[
+  backend=biber,
+  style=apa,
+  sortcites=true,
+  sorting=nyt
+]{biblatex}
+
+\addbibresource{references.bib}
+
+\DefineBibliographyStrings{english}{
+  references = {Bibliography}
+}
+
+% Personalizzazioni
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\renewcommand{\Relatore}{Supervisor:}
+\renewcommand{\Correlatore}{Co-supervisor}
+\addto\captionsenglish{%
+  \renewcommand{\contentsname}{Table of Contents}%
+}
+
+\newcommand{\figref}[1]{\textit{\hyperref[#1]{Figure~\ref*{#1}}}}
+
+% Header e footer
+\usepackage{fancyhdr}
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[C]{\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\setstretch{1.5}
+
+\begin{document}
+
+\cleardoublepage
+\pagenumbering{gobble}
+\begin{english}
+
+\classicatrue
+\CandidateName{\textbf{Candidate:}}
+
+\begin{frontespizio}
+    \ateneo{{CATHOLIC UNIVERSITY OF THE SACRED HEART}}
+    \TesiDiLaurea{{Master's Degree in Linguistic Computing}}
+    \titolo{Formalizing identity: the COACH Ontology and \textit{Digital Imprinting} as foundations for Human Digital Twins creation in the HDTwin.ai project}
+    \logosede[13em]{images/logo.png}
+    \relatore{{Francesco MAMBRINI}}
+    \secondorelatore{{Enrico FAGNONI}}
+    \candidata{{{Camilla CANEVESE}}}
+    \sedutadilaurea{\large{{{ACADEMIC YEAR 2024--2025}}}}
+\end{frontespizio}
+
+\cleardoublepage
+\section*{Acknowledgements}
+
+This research was carried out during an internship at MOPSO SRL, in collaboration with the laboratories of LinkedData.Center within the HDTwin.ai project, a research initiative on Human Digital Twins (HDTs). The research resulted in the design and publication of the COACH ontology, a formal model of identity which provides the basis for the construction of HDTs. The ontology is adopted in the \textit{E Pluribus Unum: AI-assisted Consensus Building} study, where it underpins the construction of HDTs used to simulate heterogeneous agents within a structured consensus-building process.
+
+I would like to express my sincere gratitude to the MOPSO staff
+for providing a stimulating research environment in which this work was carried out, and I am especially grateful to Enrico Fagnoni for his guidance and continuous support throughout this work. His insight and supervision were essential to the development of this research.
+
+\cleardoublepage
+\begin{abstract}
+This thesis investigates the problem of modeling identity in computational systems, with a focus on the construction of Human Digital Twins (HDTs). Existing approaches often treat identity implicitly, either by inferring it from data or by letting it emerge from probabilistic language generation, limiting interpretability and control. To address these limitations, the work proposes a \textit{neuro-symbolic} framework that integrates explicit semantic modeling with generative AI. At its core lies the COACH ontology (Character Of A Character), a formal model designed to represent identity as a structured configuration of traits. Within this framework, identity is not conceived as an intrinsic property, but as a relational and dynamic construct that emerges from the organization of observable characteristics. Large Language Models (LLMs) are integrated as the mechanism through which such representations acquire linguistic expression, acting as the “voice” of character. A key contribution of this research is the notion of \textit{Digital Imprinting}, which describes the emergence of persistent behavioral patterns in language models as a result of their training process. These patterns are interpreted as a form of computational character, enabling both the analysis of model behavior and the reconstruction of identity from linguistic output.
+
+The framework is developed within the HDTwin.ai project and applied to AI-assisted consensus building, where populations of HDTs simulate heterogeneous agents. This application illustrates how the integration of symbolic and generative components supports coherent and interpretable identity representation.
+\end{abstract}
+
+\cleardoublepage
+{\setstretch{1.0}
+\indici
+}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\input{chapters/introduction}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/conclusions}
+
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+\end{english}
+\end{document}
