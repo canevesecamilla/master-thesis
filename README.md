@@ -19,3 +19,21 @@ The research resulted in the design and publication of the **[COACH ontology](ht
 The role of LLMs in identity representation also motivates the introduction of ***Digital Imprinting***, a concept that describes the emergence of persistent behavioural patterns in LLMs as a result of their architecture and training. Interpreted as a form of computational character, these patterns provide the basis for investigating model behaviour and exploring how identity can be reconstructed from linguistic output.
 
 The COACH ontology is adopted in the study *[E Pluribus Unum: AI-assisted Consensus Building](https://doi.org/10.2139/ssrn.5399249)*, where it underpins the construction of Human Digital Twins used to simulate heterogeneous agents within a structured consensus-building process.
+
+
+## Thesis Structure
+
+- [Introduction](chapters/00-introduction.tex)
+- [Chapter 1 — Theoretical Framework](chapters/01-theoretical-framework.tex)
+- [Chapter 2 — Related Work on Identity](chapters/02-related-work.tex)
+- [Chapter 3 — COACH Ontology](chapters/03-coach-ontology.tex)
+- [Chapter 4 — Ethical Considerations](chapters/04-ethical-considerations.tex)
+- [Conclusions](chapters/05-conclusions.tex)
+
+
+## Keywords
+
+Human Digital Twins · Identity Representation · COACH Ontology ·
+Digital Imprinting · Neuro-symbolic AI · Semantic Web ·
+Knowledge Representation · Large Language Models
+
