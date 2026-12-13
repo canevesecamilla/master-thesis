@@ -1,6 +1,13 @@
 
 # Formalizing identity: the COACH Ontology and *Digital Imprinting* as foundations for Human Digital Twins creation in the HDTwin.ai project
 
+**Master's Thesis in Linguistic Computing**  
+Catholic University of the Sacred Heart · Academic Year 2024–2025
+
+**Author:** Camilla Canevese\
+**Supervisor:** Francesco Mambrini\
+**Co-supervisor:** Enrico Fagnoni
+
 ## Research Overview
 
 This research was carried out during an internship at [MOPSO SRL](https://mopso.eu/), in collaboration with the laboratories [LinkedData.Center](https://linkeddata.center/), within the [HDTwin.ai project](https://hdtwin.linkeddata.center/it), a research initiative on Human Digital Twins (HDTs).
