@@ -31,9 +31,9 @@ The COACH ontology is adopted in the study *[E Pluribus Unum: AI-assisted Consen
 - [Conclusions](chapters/05-conclusions.tex)
 
 
+
 ## Keywords
 
-Human Digital Twins · Identity Representation · COACH Ontology ·
-Digital Imprinting · Neuro-symbolic AI · Semantic Web ·
-Knowledge Representation · Large Language Models
+*Human Digital Twins · Identity Representation · COACH Ontology · Digital Imprinting · Neuro-symbolic AI · Semantic Web · Knowledge Representation · Large Language Models*
+
 
