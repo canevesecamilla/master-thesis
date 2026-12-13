@@ -1,7 +1,5 @@
 
-# Master's Thesis in Linguistic Computing
-
-## Formalizing identity: the COACH Ontology and *Digital Imprinting* as foundations for Human Digital Twins creation in the HDTwin.ai project
+# Formalizing identity: the COACH Ontology and *Digital Imprinting* as foundations for Human Digital Twins creation in the HDTwin.ai project
 
 | Academic information | |
 | --- | --- |
