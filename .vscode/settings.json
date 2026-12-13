@@ -30,5 +30,6 @@
       ]
     }
   ],
-  "latex-workshop.latex.recipe.default": "pdflatex -> biber -> pdflatex*2"
+  "latex-workshop.latex.recipe.default": "pdflatex -> biber -> pdflatex*2",
+  "xml.downloadExternalResources.enabled": true
 }
