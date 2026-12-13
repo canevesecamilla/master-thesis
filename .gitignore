@@ -1,3 +1,4 @@
+
 # LaTeX auxiliary files
 *.aux
 *.bbl
@@ -10,6 +11,7 @@
 *.lot
 *.out
 *.run.xml
+*.synctex
 *.synctex.gz
 *.toc
 *.nav
@@ -18,9 +20,27 @@
 *.xmpi
 *-blx.bib
 
+# Index and glossary files
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
+
 # Operating system files
 .DS_Store
 Thumbs.db
 
 # Generated thesis PDF
-main.pdf
+/main.pdf
