@@ -1,7 +1,6 @@
 
 # Formalizing identity: the COACH Ontology and *Digital Imprinting* as foundations for Human Digital Twins creation in the HDTwin.ai project
 
-| | |
 | --- | --- |
 | **Author** | Camilla Canevese |
 | **University** | Catholic University of the Sacred Heart |
